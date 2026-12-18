@@ -1,0 +1,3194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lentera Motion — Studio Dakwah Reels 9:16</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+          },
+          colors: {
+            sand: '#F6F3EC',
+            pine: {
+              950: '#0A2E23',
+              900: '#0F4C3A',
+              800: '#14614A',
+              700: '#1B7A5D',
+              100: '#E5F2ED',
+              50: '#F2F9F6'
+            },
+            saffron: {
+              600: '#B45309',
+              500: '#D97706',
+              400: '#F59E0B',
+              100: '#FEF3C7',
+              50: '#FFFBEB'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F6F3EC;
+      color: #16201C;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-image:
+        radial-gradient(at 10% 5%, rgba(15, 76, 58, 0.06) 0px, transparent 42%),
+        radial-gradient(at 92% 12%, rgba(217, 119, 6, 0.07) 0px, transparent 38%);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #EFECE4;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #A7C4B8;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #0F4C3A;
+    }
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 7px;
+      border-radius: 9999px;
+      background: #DCE7E2;
+      outline: none;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #0F4C3A;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 76, 58, 0.35);
+    }
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #0F4C3A;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 76, 58, 0.35);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter { animation: toastIn 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-pine-100 selection:text-pine-950">
+
+  <!-- Top Studio Bar -->
+  <header class="sticky top-0 z-40 bg-[#F6F3EC]/90 backdrop-blur-lg border-b border-[#E3DDD0]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <!-- Brand & Live Telemetry -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0F4C3A] via-[#14614A] to-[#D97706] flex items-center justify-center text-white shadow-md shadow-pine-900/20 shrink-0 select-none">
+              <span class="font-serif italic text-2xl leading-none">L</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-[#16201C]">
+                  Lentera <span class="font-serif italic font-normal text-[#0F4C3A] text-xl sm:text-2xl">Motion</span>
+                </h1>
+                <span id="header-ai-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pine-100 text-pine-900 border border-pine-700/20">
+                  Mode Lokal • 0 Token
+                </span>
+              </div>
+              <p id="header-project-telemetry" class="text-xs font-medium text-[#5A6761]">
+                Target: 1 mnt (60.0 dtk) • 12 Adegan • 9:16 Vertikal
+              </p>
+            </div>
+          </div>
+
+          <button type="button" id="btn-header-ai-toggle"
+            class="xl:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-[#DED7C8] text-[#0F4C3A] shadow-sm cursor-pointer">
+            ⚡ Gemini AI
+          </button>
+        </div>
+
+        <!-- 4-Step Pipeline Navigation -->
+        <div class="flex items-center justify-between gap-2">
+          <nav aria-label="Alur Produksi" class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-tab="ide" id="tab-btn-ide"
+              class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer">
+              <span class="tab-num text-[10px] font-extrabold px-1.5 py-0.5 rounded-md">01</span>
+              <span>Konsep &amp; Durasi</span>
+            </button>
+            <button type="button" data-tab="narasi" id="tab-btn-narasi"
+              class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer">
+              <span class="tab-num text-[10px] font-extrabold px-1.5 py-0.5 rounded-md">02</span>
+              <span>Naskah Adegan</span>
+            </button>
+            <button type="button" data-tab="suara" id="tab-btn-suara"
+              class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer">
+              <span class="tab-num text-[10px] font-extrabold px-1.5 py-0.5 rounded-md">03</span>
+              <span>Suara &amp; Musik</span>
+            </button>
+            <button type="button" data-tab="animasi" id="tab-btn-animasi"
+              class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer">
+              <span class="tab-num text-[10px] font-extrabold px-1.5 py-0.5 rounded-md">04</span>
+              <span>Studio Render</span>
+            </button>
+          </nav>
+
+          <button type="button" id="btn-header-ai-desktop"
+            class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-pine-50 border border-[#DED7C8] text-[#0F4C3A] transition shadow-sm shrink-0 cursor-pointer">
+            ⚡ Atur Gemini AI
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: 01 KONSEP & DURASI ==================== -->
+    <section id="panel-ide" class="tab-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left 7 Cols: Concept Config -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-[#E6E0D3] shadow-sm p-6 sm:p-8 space-y-6">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-saffron-50 text-saffron-600 border border-saffron-100 mb-3">
+              ✦ Studio Produksi Video Pendek
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#16201C] tracking-tight">
+              Rancang Konsep &amp; <span class="font-serif italic font-normal text-[#0F4C3A]">Durasi Naskah</span>
+            </h2>
+            <p class="text-sm text-[#5A6761] mt-1">
+              Pilihan durasi otomatis mengatur jumlah adegan dan panjang tiap kalimat narasi agar tepat sasaran.
+            </p>
+          </div>
+
+          <!-- 3 Mode Pills -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="mode-cards-container">
+            <button type="button" data-mode="topik"
+              class="mode-card text-left p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">🌙</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-saffron-500 text-white">OTOMATIS</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-[#16201C]">Dari Topik</h3>
+                <p class="text-[11px] text-[#5A6761] mt-0.5 leading-snug">Tulis tema, seluruh adegan disusun sesuai durasi.</p>
+              </div>
+            </button>
+
+            <button type="button" data-mode="narasi"
+              class="mode-card text-left p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">🖋️</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-[#16201C]">Naskah Sendiri</h3>
+                <p class="text-[11px] text-[#5A6761] mt-0.5 leading-snug">Tempel tulisan Anda, pecah &amp; sesuaikan durasi.</p>
+              </div>
+            </button>
+
+            <button type="button" data-mode="promosi"
+              class="mode-card text-left p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">🏺</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-[#16201C]">Karya &amp; Produk</h3>
+                <p class="text-[11px] text-[#5A6761] mt-0.5 leading-snug">Storytelling halus untuk buku, kajian, atau usaha.</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Form -->
+          <div class="space-y-5">
+            <div>
+              <label for="input-topik" id="label-topik" class="block text-xs font-extrabold uppercase tracking-wider text-[#46544E] mb-2">
+                Topik Utama Video
+              </label>
+              <input type="text" id="input-topik" value="persiapan puasa"
+                placeholder="Contoh: persiapan puasa, menjaga lisan, keutamaan subuh..."
+                class="w-full px-4 py-3 rounded-2xl bg-[#FAF8F4] border border-[#DDD6C7] text-sm font-semibold text-[#16201C] focus:outline-none focus:ring-2 focus:ring-[#0F4C3A] transition" />
+            </div>
+
+            <div id="custom-narasi-wrap" class="hidden">
+              <label for="input-custom-narasi" class="block text-xs font-extrabold uppercase tracking-wider text-[#46544E] mb-2">
+                Naskah Anda (1 baris = 1 adegan, otomatis disesuaikan durasinya)
+              </label>
+              <textarea id="input-custom-narasi" rows="4"
+                placeholder="Tulis kalimat per baris. Bila jumlah baris kurang atau lebih, studio menyesuaikan ritme waktu per adegan..."
+                class="w-full px-4 py-3 rounded-2xl bg-[#FAF8F4] border border-[#DDD6C7] text-sm text-[#16201C] focus:outline-none focus:ring-2 focus:ring-[#0F4C3A] custom-scroll"></textarea>
+            </div>
+
+            <!-- Duration Selector (Drives real scene count & timing!) -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-[#46544E]">
+                  Target Durasi Video (Mengatur Jumlah Adegan Otomatis)
+                </label>
+                <span id="dur-detail-chip" class="text-xs font-bold text-[#0F4C3A]">12 Adegan • 60 detik</span>
+              </div>
+              <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" id="duration-buttons">
+                <button type="button" data-duration="30 dtk" class="dur-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition cursor-pointer">30 dtk</button>
+                <button type="button" data-duration="50 dtk" class="dur-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition cursor-pointer">50 dtk</button>
+                <button type="button" data-duration="1 mnt" class="dur-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition cursor-pointer">1 mnt</button>
+                <button type="button" data-duration="1 mnt 30 dtk" class="dur-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition cursor-pointer">1m 30d</button>
+                <button type="button" data-duration="2 mnt" class="dur-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition cursor-pointer">2 mnt</button>
+              </div>
+            </div>
+
+            <!-- Visual Style Selector -->
+            <div>
+              <label for="select-gaya" class="block text-xs font-extrabold uppercase tracking-wider text-[#46544E] mb-2">
+                Gaya Visual Kanvas (Langsung Dirender di Video)
+              </label>
+              <select id="select-gaya"
+                class="w-full px-4 py-3 rounded-2xl bg-[#FAF8F4] border border-[#DDD6C7] text-sm font-semibold text-[#16201C] focus:outline-none focus:ring-2 focus:ring-[#0F4C3A] cursor-pointer">
+                <option value="Felt Meja Hangat (Stop-motion Kain Felt)" selected>Felt Meja Hangat (Stop-motion Kain Felt)</option>
+                <option value="Paper Cutout Scrapbook">Paper Cutout Scrapbook (Kertas Jurnal)</option>
+                <option value="Modern Flat Minimalis">Modern Flat Minimalis (Vektor Bersih)</option>
+                <option value="Blueprint Gambar Teknik">Blueprint Gambar Teknik (Arsitektur Biru)</option>
+                <option value="Siluet Senja Tenang">Siluet Senja Tenang (Langit Emas &amp; Lentera)</option>
+              </select>
+            </div>
+
+            <!-- Notes & CTA -->
+            <div>
+              <label for="input-catatan" class="block text-xs font-extrabold uppercase tracking-wider text-[#46544E] mb-2">
+                Ajakan Penutup / Catatan (Opsional)
+              </label>
+              <textarea id="input-catatan" rows="2"
+                placeholder="Contoh: Akhiri dengan ajakan doa bersama &amp; simpan pengingat ini..."
+                class="w-full px-4 py-3 rounded-2xl bg-[#FAF8F4] border border-[#DDD6C7] text-sm text-[#16201C] focus:outline-none focus:ring-2 focus:ring-[#0F4C3A] custom-scroll"></textarea>
+            </div>
+
+            <!-- Optional Gemini AI Engine Switch -->
+            <div class="rounded-2xl bg-[#FAF8F4] border border-[#E2DDD0] p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#16201C]">Mesin Naskah &amp; Suara</span>
+                    <span id="ai-engine-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-pine-100 text-pine-900">
+                      Lokal (0 Token)
+                    </span>
+                  </div>
+                  <p class="text-[11px] text-[#5A6761] mt-0.5">Mode Lokal langsung jadi tanpa API key; Gemini AI membuka naskah dinamis &amp; suara TTS.</p>
+                </div>
+                <div class="inline-flex rounded-xl bg-white p-1 border border-[#DDD6C7] self-start sm:self-auto shrink-0">
+                  <button type="button" id="btn-engine-local" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">Lokal</button>
+                  <button type="button" id="btn-engine-gemini" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">Gemini AI</button>
+                </div>
+              </div>
+
+              <div id="gemini-config-box" class="hidden pt-3 border-t border-[#E2DDD0] space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                  <div class="sm:col-span-7">
+                    <label for="input-gemini-key" class="block text-[11px] font-bold text-[#46544E] mb-1">Gemini API Key</label>
+                    <div class="flex items-center gap-1.5">
+                      <input type="password" id="input-gemini-key" placeholder="Tempel AIza..."
+                        class="w-full px-3 py-2 rounded-xl bg-white border border-[#DDD6C7] text-xs font-mono text-[#16201C] focus:outline-none focus:ring-2 focus:ring-[#0F4C3A]" />
+                      <button type="button" id="btn-toggle-key-vis"
+                        class="px-2.5 py-2 rounded-xl bg-white hover:bg-pine-50 border border-[#DDD6C7] text-xs cursor-pointer">👁️</button>
+                    </div>
+                  </div>
+                  <div class="sm:col-span-5">
+                    <label for="select-gemini-model" class="block text-[11px] font-bold text-[#46544E] mb-1">Model Teks (Irit → Canggih)</label>
+                    <select id="select-gemini-model"
+                      class="w-full px-3 py-2 rounded-xl bg-white border border-[#DDD6C7] text-xs font-semibold text-[#16201C] focus:outline-none cursor-pointer">
+                      <option value="gemini-3.1-flash-lite" selected>gemini-3.1-flash-lite (Paling Irit &amp; Ringan)</option>
+                      <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Cepat &amp; Hemat)</option>
+                      <option value="gemma-4-26b-a4b-it">gemma-4-26b-a4b-it (Ringan &amp; Gratis/Hemat)</option>
+                      <option value="gemini-4-hydrogen">gemini-4-hydrogen (Frontier)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <label class="inline-flex items-center gap-1.5 text-[#5A6761] cursor-pointer select-none">
+                    <input type="checkbox" id="chk-remember-key" class="w-3.5 h-3.5 accent-[#0F4C3A] cursor-pointer" />
+                    <span>Simpan di browser ini</span>
+                  </label>
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="btn-test-gemini"
+                      class="px-2.5 py-1 rounded-lg bg-pine-100 hover:bg-pine-700 hover:text-white text-pine-900 font-bold transition cursor-pointer">
+                      🔌 Tes Koneksi
+                    </button>
+                    <button type="button" id="btn-clear-gemini-key"
+                      class="px-2.5 py-1 rounded-lg bg-white hover:bg-gray-100 text-[#5A6761] font-semibold border border-[#DDD6C7] transition cursor-pointer">
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="btn-generate-ide"
+              class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#0F4C3A] hover:bg-[#14614A] active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-pine-900/20 transition cursor-pointer">
+              <span>✨ Susun Naskah Sesuai Durasi &amp; Lanjut →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Live Project Blueprint Card -->
+        <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
+          <div class="bg-[#0F4C3A] text-white rounded-3xl p-6 sm:p-7 shadow-xl shadow-pine-900/15 space-y-5 relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-saffron-400/15 blur-2xl pointer-events-none"></div>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Blueprint Proyek Langsung</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/15 text-amber-200">9:16 • 720×1280</span>
+            </div>
+
+            <div>
+              <p class="text-xs text-emerald-200/80 mb-1">Tema Terpilih</p>
+              <h3 id="bp-topic" class="font-serif italic text-3xl text-white leading-tight">Persiapan Puasa</h3>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+                <span class="text-[10px] uppercase tracking-wider text-emerald-200 block">Target</span>
+                <span id="bp-duration" class="text-lg font-extrabold text-amber-300">60 dtk</span>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+                <span class="text-[10px] uppercase tracking-wider text-emerald-200 block">Adegan</span>
+                <span id="bp-scenes" class="text-lg font-extrabold text-white">12 scene</span>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+                <span class="text-[10px] uppercase tracking-wider text-emerald-200 block">Ritme</span>
+                <span id="bp-pace" class="text-lg font-extrabold text-emerald-100">5.0s/sc</span>
+              </div>
+            </div>
+
+            <div class="bg-black/20 rounded-2xl p-4 space-y-2.5 border border-white/10">
+              <div class="flex items-center justify-between">
+                <span id="bp-style-name" class="text-xs font-bold text-amber-200">Felt Meja Hangat</span>
+                <div id="bp-palette" class="flex items-center gap-1.5"></div>
+              </div>
+              <p id="bp-style-desc" class="text-xs text-emerald-100/85 leading-relaxed"></p>
+            </div>
+
+            <div class="text-xs text-emerald-100/90 flex items-center gap-2 pt-1">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span>Video export (.webm) sudah dilengkapi Musik Pad, Ambience &amp; SFX Web Audio!</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 02 NASKAH ADEGAN ==================== -->
+    <section id="panel-narasi" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-[#E6E0D3] shadow-sm p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="narasi-style-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-pine-100 text-pine-900">
+                🎨 Felt Meja Hangat
+              </span>
+              <span id="narasi-runtime-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-saffron-50 text-saffron-600 border border-saffron-100 tabular-nums">
+                ⏱️ Total 60.0 dtk (Target 1 mnt • 12 Adegan)
+              </span>
+            </div>
+            <h2 id="narasi-active-title" class="text-xl sm:text-2xl font-extrabold text-[#16201C] tracking-tight">
+              10 Hari Menuju Ramadan: Mulailah Dari Meja Kecilmu
+            </h2>
+          </div>
+
+          <button type="button" id="btn-goto-suara"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#0F4C3A] hover:bg-[#14614A] text-white text-sm font-bold shadow-md transition cursor-pointer shrink-0">
+            Lanjut ke Suara &amp; Musik →
+          </button>
+        </div>
+
+        <!-- 5 Selectable Titles -->
+        <div class="mt-6">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#5A6761] mb-2.5">
+            Pilih Judul Utama (5 Alternatif)
+          </p>
+          <div id="title-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Hook & Style Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl border border-[#E6E0D3] shadow-sm p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 id="summary-style-title" class="text-sm font-extrabold uppercase tracking-wider text-[#0F4C3A]">Gaya Visual: Felt Meja Hangat</h3>
+              <span id="summary-style-pace" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pine-50 text-pine-900">Pace: santai</span>
+            </div>
+            <p id="summary-style-desc" class="text-sm text-[#46544E] leading-relaxed"></p>
+          </div>
+          <div class="mt-4 pt-4 border-t border-[#EFECE4] flex items-center justify-between">
+            <span class="text-xs font-bold text-[#5A6761]">Palet Kanvas</span>
+            <div id="summary-style-palette" class="flex items-center gap-2.5"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-[#E6E0D3] shadow-sm p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#0F4C3A]">Hook Cover &amp; Tagar</h3>
+              <button type="button" id="btn-copy-hook" class="text-xs font-bold text-saffron-600 hover:underline cursor-pointer">Salin</button>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#FAF8F4] border border-[#E6E0D3] mb-3">
+              <p id="hook-thumbnail-text" class="font-serif italic text-xl text-[#16201C] leading-snug"></p>
+            </div>
+          </div>
+          <div id="hashtags-container" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Storyboard Scenes (Adapted to chosen duration!) -->
+      <div class="bg-white rounded-3xl border border-[#E6E0D3] shadow-sm p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-[#16201C]">Storyboard Adegan (<span id="narasi-scene-count-label">12</span> Scene)</h3>
+            <p class="text-xs text-[#5A6761]">Setiap adegan bisa langsung diklik untuk diedit di Studio Render (Tab 4).</p>
+          </div>
+          <button type="button" id="btn-goto-animasi-direct"
+            class="px-4 py-2 rounded-xl bg-saffron-50 hover:bg-saffron-100 text-saffron-600 border border-saffron-100 text-xs font-bold transition cursor-pointer self-start sm:self-auto">
+            🎬 Buka Langsung di Studio Render
+          </button>
+        </div>
+
+        <div id="scenes-dynamic-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[540px] overflow-y-auto pr-1 custom-scroll"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 03 SUARA & MUSIK ==================== -->
+    <section id="panel-suara" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left 7 Cols: Narrator + Music + Ambience -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- 12 Indonesian Voices -->
+          <div class="bg-white rounded-3xl border border-[#E6E0D3] shadow-sm p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-lg font-extrabold text-[#16201C]">12 Karakter Suara Narator</h2>
+                <p class="text-xs text-[#5A6761]">Klik kartu untuk memilih, tekan ▶ untuk tes suara (Web Speech API / Gemini TTS).</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-pine-100 text-pine-900 self-start">Pria &amp; Wanita</span>
+            </div>
+            <div id="voices-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <!-- Built-in Music + 8 Ambience -->
+          <div class="bg-white rounded-3xl border border-[#E6E0D3] shadow-sm p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#EFECE4]">
+              <div>
+                <h2 class="text-base font-extrabold text-[#16201C]">Musik Latar Harmoni (Terekam di Video .webm)</h2>
+                <p class="text-xs text-[#5A6761]">Instrumen pad hangat &amp; petikan kalimba lembut buatan Web Audio API (0 token).</p>
+              </div>
+              <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pine-50 border border-pine-100 cursor-pointer select-none shrink-0">
+                <input type="checkbox" id="chk-bg-music" checked class="w-4 h-4 accent-[#0F4C3A] cursor-pointer" />
+                <span class="text-xs font-bold text-pine-900">Aktifkan Musik</span>
+              </label>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-extrabold text-[#16201C]">8 Suasana Latar (Ambience)</h3>
+                <button type="button" id="btn-test-ambience"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FAF8F4] hover:bg-pine-50 text-[#0F4C3A] border border-[#DDD6C7] transition cursor-pointer">
+                  🎧 Tes Musik &amp; Suasana
+                </button>
+              </div>
+              <div id="ambience-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: TTS + Mic/Upload + Export Audio Guarantee -->
+        <div class="lg:col-span-5 space-y-6">
+
+          <!-- Voice Generation Card -->
+          <div class="bg-white rounded-3xl border border-[#E6E0D3] shadow-sm p-6 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-600">Preview &amp; Sintesis Suara</span>
+                <h2 class="text-lg font-extrabold text-[#16201C]">Narator Video</h2>
+              </div>
+              <span id="voice-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-pine-100 text-pine-900">Siap</span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#FAF8F4] border border-[#E6E0D3] space-y-1.5 text-xs">
+              <div class="flex justify-between">
+                <span class="text-[#5A6761]">Suara Terpilih</span>
+                <span id="selected-voice-label" class="font-bold text-[#16201C]">Orus</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[#5A6761]">Suasana Latar</span>
+                <span id="selected-ambience-label" class="font-bold text-[#0F4C3A]">Hujan Lembut</span>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button type="button" id="btn-generate-voice"
+                class="flex-1 px-4 py-3 rounded-2xl bg-[#0F4C3A] hover:bg-[#14614A] text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+                🔊 Putar Narasi (Browser)
+              </button>
+              <button type="button" id="btn-stop-voice"
+                class="px-4 py-3 rounded-2xl bg-[#FAF8F4] hover:bg-gray-200 text-[#16201C] border border-[#DDD6C7] font-bold text-xs sm:text-sm transition cursor-pointer">
+                ⏹ Stop
+              </button>
+            </div>
+
+            <!-- Edge Neural TTS (100% Gratis, Tanpa API Key, Masuk ke .webm!) -->
+            <div class="p-4 rounded-2xl bg-pine-50 border border-pine-100 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-pine-900">🎙️ Edge Neural TTS (Gratis • 0 Token)</span>
+                <span id="edge-tts-status" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white text-[#5A6761] border border-pine-100">Mengecek server...</span>
+              </div>
+              <div>
+                <label for="select-edge-voice" class="block text-[11px] font-bold text-[#46544E] mb-1">Suara Neural Indonesia / Daerah</label>
+                <select id="select-edge-voice"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-[#DDD6C7] text-xs font-semibold text-[#16201C] focus:outline-none cursor-pointer">
+                  <option value="auto" selected>Otomatis ikut karakter terpilih (Ardi / Gadis)</option>
+                  <option value="id-ID-ArdiNeural">id-ID-ArdiNeural (Pria • Indonesia Natural)</option>
+                  <option value="id-ID-GadisNeural">id-ID-GadisNeural (Wanita • Indonesia Natural)</option>
+                  <option value="jv-ID-DimasNeural">jv-ID-DimasNeural (Pria • Jawa)</option>
+                  <option value="jv-ID-SitiNeural">jv-ID-SitiNeural (Wanita • Jawa)</option>
+                  <option value="su-ID-JajangNeural">su-ID-JajangNeural (Pria • Sunda)</option>
+                  <option value="su-ID-TutiNeural">su-ID-TutiNeural (Wanita • Sunda)</option>
+                </select>
+              </div>
+              <p class="text-[11px] text-[#5A6761] leading-snug">
+                Menghasilkan suara MP3 neural asli per adegan (tanpa API key) sehingga suara narator <strong>langsung terekam ke file .webm</strong>.
+              </p>
+              <button type="button" id="btn-generate-edge-tts"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F4C3A] hover:bg-[#14614A] text-white font-bold text-xs shadow-sm transition cursor-pointer">
+                ✨ Generate Suara Gratis Semua Adegan (Edge TTS)
+              </button>
+              <div class="pt-1 border-t border-pine-100 flex items-center justify-between gap-2">
+                <span id="gemini-tts-status" class="text-[10px] font-semibold text-[#5A6761]">Opsional: Gemini TTS (butuh billing)</span>
+                <button type="button" id="btn-generate-gemini-tts"
+                  class="px-2.5 py-1 rounded-lg bg-white hover:bg-saffron-50 text-saffron-600 border border-saffron-100 font-bold text-[10px] transition cursor-pointer">
+                  Coba Gemini TTS
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upload & Mic Recording (Decoded to AudioBuffer for .webm!) -->
+          <div class="bg-white rounded-3xl border border-[#E6E0D3] shadow-sm p-6 space-y-4">
+            <div>
+              <h3 class="text-base font-extrabold text-[#16201C]">Rekam / Upload Suara Sendiri</h3>
+              <p class="text-xs text-[#5A6761] mt-0.5">
+                Suara yang Anda rekam atau unggah otomatis digabungkan ke preview <strong>dan ke file video .webm</strong> saat download!
+              </p>
+            </div>
+
+            <label for="audio-upload-input"
+              class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-2xl border-2 border-dashed border-[#C9C2B2] hover:border-[#0F4C3A] bg-[#FAF8F4] text-xs sm:text-sm font-bold text-[#16201C] transition cursor-pointer">
+              📁 Upload Audio (MP3, WAV, M4A, OGG)
+            </label>
+            <input type="file" id="audio-upload-input" accept=".mp3,.wav,.m4a,.ogg,audio/*" class="hidden" />
+
+            <button type="button" id="btn-mic-record"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs sm:text-sm transition cursor-pointer">
+              <span id="mic-dot" class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span id="mic-btn-text">Rekam Langsung dari Mikrofon</span>
+            </button>
+
+            <div class="p-3.5 rounded-2xl bg-[#FAF8F4] border border-[#E6E0D3] space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[#46544E] truncate" id="custom-audio-name">Belum ada suara rekaman/upload</span>
+                <button type="button" id="btn-clear-audio" class="hidden text-xs font-bold text-rose-600 hover:underline cursor-pointer shrink-0">Hapus</button>
+              </div>
+              <audio id="audio-preview-player" controls class="w-full h-10"></audio>
+            </div>
+
+            <button type="button" id="btn-goto-animasi"
+              class="w-full px-5 py-3.5 rounded-2xl bg-[#0F4C3A] hover:bg-[#14614A] text-white font-bold text-sm shadow-lg shadow-pine-900/15 transition cursor-pointer">
+              Masuk ke Studio Render →
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 04 STUDIO RENDER ==================== -->
+    <section id="panel-animasi" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left 5 Cols: Scene Strip + Active Scene Editor + Audio Mixer & Export -->
+        <div class="lg:col-span-5 space-y-5">
+
+          <!-- Dynamic Scene List (All Scenes 1..N) -->
+          <div class="bg-white rounded-3xl border border-[#E6E0D3] shadow-sm p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-extrabold text-[#16201C]">Daftar Adegan (<span id="anim-total-scenes-count">12</span>)</h2>
+              <span id="anim-total-dur-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pine-100 text-pine-900 tabular-nums">
+                Total: 60.0 dtk
+              </span>
+            </div>
+            <div id="anim-scene-list" class="space-y-2 max-h-[250px] overflow-y-auto pr-1 custom-scroll"></div>
+          </div>
+
+          <!-- Active Scene Editor (Works for ANY scene 1..N) -->
+          <div class="bg-white rounded-3xl border border-[#E6E0D3] shadow-sm p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-extrabold text-[#16201C]">Edit Adegan Aktif</h3>
+              <span id="edit-scene-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-saffron-100 text-saffron-600">Scene 1</span>
+            </div>
+
+            <div>
+              <label for="edit-scene-text" class="block text-xs font-bold text-[#46544E] mb-1">Teks Narasi &amp; Subtitle</label>
+              <textarea id="edit-scene-text" rows="2"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF8F4] border border-[#DDD6C7] text-sm text-[#16201C] focus:outline-none focus:ring-2 focus:ring-[#0F4C3A] custom-scroll"></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="edit-scene-duration" class="block text-xs font-bold text-[#46544E] mb-1">Durasi (detik)</label>
+                <input type="number" id="edit-scene-duration" step="0.1" min="1.5" max="20"
+                  class="w-full px-3.5 py-2 rounded-xl bg-[#FAF8F4] border border-[#DDD6C7] text-sm font-bold text-[#16201C] focus:outline-none focus:ring-2 focus:ring-[#0F4C3A]" />
+              </div>
+              <div>
+                <label for="edit-scene-theme" class="block text-xs font-bold text-[#46544E] mb-1">Suasana Kanvas</label>
+                <select id="edit-scene-theme"
+                  class="w-full px-3 py-2 rounded-xl bg-[#FAF8F4] border border-[#DDD6C7] text-xs font-bold text-[#16201C] focus:outline-none cursor-pointer">
+                  <option value="paper">Terang Hangat</option>
+                  <option value="night">Malam Tenang</option>
+                  <option value="dusk">Senja Keemasan</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="edit-scene-keywords" class="block text-xs font-bold text-[#46544E] mb-1">Kata Kunci Sorotan (koma)</label>
+              <input type="text" id="edit-scene-keywords" placeholder="contoh: hati, Ramadan"
+                class="w-full px-3.5 py-2 rounded-xl bg-[#FAF8F4] border border-[#DDD6C7] text-sm text-[#16201C] focus:outline-none focus:ring-2 focus:ring-[#0F4C3A]" />
+            </div>
+
+            <button type="button" id="btn-save-scene-edit"
+              class="w-full px-4 py-2.5 rounded-2xl bg-[#0F4C3A] hover:bg-[#14614A] text-white font-bold text-sm transition cursor-pointer">
+              ✓ Terapkan Perubahan ke Adegan Ini
+            </button>
+          </div>
+
+          <!-- Audio Mixer & Video Export Card -->
+          <div class="bg-white rounded-3xl border border-[#E6E0D3] shadow-sm p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-extrabold text-[#16201C]">Mixer Audio &amp; Export Video</h3>
+              <span class="text-[11px] font-bold text-[#0F4C3A]">Web Audio + MediaRecorder</span>
+            </div>
+
+            <!-- Live Volume Sliders -->
+            <div class="space-y-2.5 text-xs">
+              <div class="flex items-center gap-3">
+                <span class="w-20 font-bold text-[#46544E]">🎹 Musik</span>
+                <input type="range" id="vol-music" min="0" max="1" step="0.05" value="0.55" class="flex-1 studio-slider cursor-pointer" />
+                <span id="vol-music-val" class="w-9 text-right font-bold tabular-nums">55%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-20 font-bold text-[#46544E]">🌧️ Suasana</span>
+                <input type="range" id="vol-ambience" min="0" max="1" step="0.05" value="0.45" class="flex-1 studio-slider cursor-pointer" />
+                <span id="vol-ambience-val" class="w-9 text-right font-bold tabular-nums">45%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-20 font-bold text-[#46544E]">✨ SFX</span>
+                <input type="range" id="vol-sfx" min="0" max="1" step="0.05" value="0.70" class="flex-1 studio-slider cursor-pointer" />
+                <span id="vol-sfx-val" class="w-9 text-right font-bold tabular-nums">70%</span>
+              </div>
+            </div>
+
+            <!-- Audio Track Guarantee Notice -->
+            <div id="export-audio-info" class="p-3 rounded-2xl bg-pine-50 border border-pine-100 text-[11px] text-pine-900 leading-relaxed">
+              <!-- Updated dynamically -->
+            </div>
+
+            <button type="button" id="btn-export-webm"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-gradient-to-r from-[#0F4C3A] to-[#14614A] hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-pine-900/20 transition cursor-pointer">
+              ⬇️ Generate &amp; Download Video (.webm) Berisi Audio
+            </button>
+
+            <div id="export-progress-wrap" class="hidden space-y-1.5">
+              <div class="w-full h-2.5 rounded-full bg-[#E6E0D3] overflow-hidden">
+                <div id="export-progress-bar" class="h-full bg-saffron-500 transition-all duration-150" style="width: 0%"></div>
+              </div>
+              <p id="export-status-text" class="text-xs font-bold text-center text-[#0F4C3A]"></p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 7 Cols: 9:16 Live Monitor & Transport -->
+        <div class="lg:col-span-7 lg:sticky lg:top-24">
+          <div class="bg-white rounded-3xl border border-[#E6E0D3] shadow-sm p-5 sm:p-6 flex flex-col items-center space-y-4">
+            <div class="w-full flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-[#16201C]">Monitor Kanvas 9:16 (720×1280)</h3>
+                <p class="text-xs text-[#5A6761]">Gaya aktif: <span id="monitor-style-label" class="font-bold text-[#0F4C3A]">Felt Meja Hangat</span></p>
+              </div>
+              <span id="canvas-scene-indicator" class="px-3 py-1 rounded-full text-xs font-bold bg-pine-100 text-pine-900 tabular-nums">
+                Scene 1 / 12
+              </span>
+            </div>
+
+            <!-- 9:16 Monitor Frame -->
+            <div class="relative w-full max-w-[350px] aspect-[9/16] rounded-[30px] overflow-hidden shadow-2xl shadow-pine-950/20 border-4 border-[#16201C]/15 bg-[#16201C]">
+              <canvas id="studio-canvas" width="720" height="1280" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- Playback Transport Bar -->
+            <div class="w-full max-w-[440px] space-y-3 pt-1">
+              <input type="range" id="timeline-scrubber" min="0" max="5" step="0.01" value="0"
+                class="w-full studio-slider cursor-pointer" />
+
+              <div class="flex items-center justify-between text-xs font-bold text-[#5A6761] tabular-nums">
+                <span id="time-display">0.00s / 5.00s</span>
+                <label class="inline-flex items-center gap-1.5 text-[#16201C] cursor-pointer select-none">
+                  <input type="checkbox" id="chk-auto-next" checked class="w-4 h-4 accent-[#0F4C3A] cursor-pointer" />
+                  <span>Lanjut otomatis</span>
+                </label>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-prev-scene"
+                  class="px-3 py-2.5 rounded-xl bg-[#FAF8F4] hover:bg-pine-50 border border-[#DDD6C7] text-xs font-bold cursor-pointer" title="Adegan Sebelumnya">
+                  ⏮
+                </button>
+                <button type="button" id="btn-play-pause"
+                  class="flex-1 min-w-[110px] px-4 py-2.5 rounded-xl bg-[#0F4C3A] hover:bg-[#14614A] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                  ▶ Putar Adegan
+                </button>
+                <button type="button" id="btn-next-scene"
+                  class="px-3 py-2.5 rounded-xl bg-[#FAF8F4] hover:bg-pine-50 border border-[#DDD6C7] text-xs font-bold cursor-pointer" title="Adegan Berikutnya">
+                  ⏭
+                </button>
+                <button type="button" id="btn-toggle-sfx"
+                  class="px-3 py-2.5 rounded-xl bg-[#FAF8F4] hover:bg-pine-50 border border-[#DDD6C7] text-xs font-bold cursor-pointer">
+                  🔊 SFX
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" id="btn-play-with-voice"
+                  class="px-3.5 py-2.5 rounded-xl bg-saffron-50 hover:bg-saffron-100 border border-saffron-100 text-saffron-600 font-bold text-xs transition cursor-pointer">
+                  🎙️ Putar Adegan + Suara
+                </button>
+                <button type="button" id="btn-preview-all"
+                  class="px-3.5 py-2.5 rounded-xl bg-pine-50 hover:bg-pine-100 border border-pine-100 text-pine-900 font-bold text-xs transition cursor-pointer">
+                  🎬 Putar Penuh (Scene 1–<span id="btn-preview-end-num">12</span>)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. DETERMINISTIC PRNG & EASING
+      // =========================================================================
+      function rand(i) {
+        const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453123;
+        return x - Math.floor(x);
+      }
+
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function easeOutBounce(x) {
+        const n1 = 7.5625, d1 = 2.75;
+        if (x < 1 / d1) return n1 * x * x;
+        if (x < 2 / d1) { const t = x - 1.5 / d1; return n1 * t * t + 0.75; }
+        if (x < 2.5 / d1) { const t = x - 2.25 / d1; return n1 * t * t + 0.9375; }
+        const t = x - 2.625 / d1;
+        return n1 * t * t + 0.984375;
+      }
+
+      function easeInOutCubic(x) {
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      }
+
+      // =========================================================================
+      // 2. DURATION SPECS, STYLES, VOICES & AMBIENCES
+      // =========================================================================
+      const DURATION_SPECS = {
+        '30 dtk': { seconds: 30, sceneCount: 6, label: '30 detik' },
+        '50 dtk': { seconds: 50, sceneCount: 10, label: '50 detik' },
+        '1 mnt': { seconds: 60, sceneCount: 12, label: '60 detik' },
+        '1 mnt 30 dtk': { seconds: 90, sceneCount: 15, label: '90 detik' },
+        '2 mnt': { seconds: 120, sceneCount: 20, label: '120 detik' }
+      };
+
+      const STYLE_DEFINITIONS = {
+        'Felt Meja Hangat (Stop-motion Kain Felt)': {
+          id: 'felt',
+          shortName: 'Felt Meja Hangat',
+          desc: 'Kerajinan kain flanel di atas meja kayu dengan jahitan benang krem, lampu meja hangat, dan ritme stop-motion 9fps.',
+          palette: ['#EFE3CC', '#6B7F4E', '#C4673A', '#22324A'],
+          pace: 'santai'
+        },
+        'Paper Cutout Scrapbook': {
+          id: 'paper',
+          shortName: 'Paper Cutout Scrapbook',
+          desc: 'Lapisan kertas jurnal bertekstur guntingan tangan dengan bayangan lembut, selotip washi, dan bingkai scrapbook hangat.',
+          palette: ['#FFF7EA', '#D97706', '#78350F', '#1E293B'],
+          pace: 'sedang'
+        },
+        'Modern Flat Minimalis': {
+          id: 'flat',
+          shortName: 'Modern Flat Minimalis',
+          desc: 'Bentuk geometris vektor bersih dengan ruang lega, aksen zamrud & emas, dan gerakan mulus modern.',
+          palette: ['#F6F3EC', '#0F4C3A', '#D97706', '#16201C'],
+          pace: 'ritmis'
+        },
+        'Blueprint Gambar Teknik': {
+          id: 'blueprint',
+          shortName: 'Blueprint Gambar Teknik',
+          desc: 'Garis putih presisi di atas grid arsitektur biru tua, memetakan langkah hikmah secara terstruktur.',
+          palette: ['#0F294A', '#1E40AF', '#93C5FD', '#FBBF24'],
+          pace: 'terstruktur'
+        },
+        'Siluet Senja Tenang': {
+          id: 'senja',
+          shortName: 'Siluet Senja Tenang',
+          desc: 'Gradasi langit senja keemasan menuju ungu malam, siluet kubah & lentera bersinar, dan kunang-kunang lembut.',
+          palette: ['#FDBA74', '#EA580C', '#4C1D95', '#0F172A'],
+          pace: 'kontemplatif'
+        }
+      };
+
+      const VOICES = [
+        { id: 'Orus', name: 'Orus', gender: 'Pria', tone: 'Hangat & Berwibawa', pitch: 0.88, rate: 0.94 },
+        { id: 'Charon', name: 'Charon', gender: 'Pria', tone: 'Tenang & Dalam', pitch: 0.78, rate: 0.90 },
+        { id: 'Fenrir', name: 'Fenrir', gender: 'Pria', tone: 'Tegas & Menggugah', pitch: 0.85, rate: 1.02 },
+        { id: 'Iapetus', name: 'Iapetus', gender: 'Pria', tone: 'Ramah & Mengalir', pitch: 0.95, rate: 0.98 },
+        { id: 'Algenib', name: 'Algenib', gender: 'Pria', tone: 'Reflektif & Lembut', pitch: 0.82, rate: 0.92 },
+        { id: 'Umbriel', name: 'Umbriel', gender: 'Pria', tone: 'Teduh & Puitis', pitch: 0.80, rate: 0.88 },
+        { id: 'Achird', name: 'Achird', gender: 'Pria', tone: 'Muda & Bersahabat', pitch: 1.00, rate: 1.03 },
+        { id: 'Puck', name: 'Puck', gender: 'Pria', tone: 'Ringan & Dinamis', pitch: 1.05, rate: 1.06 },
+        { id: 'Kore', name: 'Kore', gender: 'Wanita', tone: 'Jernih & Meyakinkan', pitch: 1.15, rate: 0.97 },
+        { id: 'Zephyr', name: 'Zephyr', gender: 'Wanita', tone: 'Halus & Menenangkan', pitch: 1.22, rate: 0.93 },
+        { id: 'Aoede', name: 'Aoede', gender: 'Wanita', tone: 'Ekspresif & Hangat', pitch: 1.18, rate: 0.99 },
+        { id: 'Leda', name: 'Leda', gender: 'Wanita', tone: 'Keibuan & Sejuk', pitch: 1.10, rate: 0.91 }
+      ];
+
+      const AMBIENCES = [
+        { id: 'none', name: 'Tanpa Suasana', icon: '🔇' },
+        { id: 'rain', name: 'Hujan Lembut', icon: '🌧️' },
+        { id: 'night', name: 'Malam Tenang', icon: '🌙' },
+        { id: 'morning', name: 'Angin Pagi', icon: '🍃' },
+        { id: 'cafe', name: 'Ruang Baca', icon: '☕' },
+        { id: 'ocean', name: 'Ombak Pantai', icon: '🌊' },
+        { id: 'campfire', name: 'Api Hangat', icon: '🔥' },
+        { id: 'masjid', name: 'Harmoni Subuh', icon: '🕌' }
+      ];
+
+      const VISUAL_MOTIFS = ['crescents', 'camera', 'focus', 'lantern', 'book', 'tasbih', 'clock', 'tea'];
+
+      function buildWordTimings(text, duration) {
+        const clean = (text || '').trim();
+        if (!clean) return [];
+        const words = clean.split(/\s+/);
+        const startPad = 0.22;
+        const endPad = Math.min(0.45, duration * 0.12);
+        const usable = Math.max(0.6, duration - startPad - endPad);
+        const weights = words.map(w => Math.max(1.5, w.replace(/[^a-zA-Z0-9]/g, '').length * 0.45 + 1.2));
+        const totalWeight = weights.reduce((a, b) => a + b, 0);
+        let cursor = startPad;
+        return words.map((word, idx) => {
+          const at = Number(cursor.toFixed(2));
+          cursor += (weights[idx] / totalWeight) * usable;
+          return { word, at };
+        });
+      }
+
+      // =========================================================================
+      // 3. DURATION-ADAPTIVE LOCAL NARRATION GENERATOR
+      // =========================================================================
+      function buildScenesForDuration(topicStr, durationLabel, mode, customRaw, notes) {
+        const spec = DURATION_SPECS[durationLabel] || DURATION_SPECS['1 mnt'];
+        const cleanTopic = (topicStr || 'persiapan puasa').trim();
+        const count = spec.sceneCount;
+        const targetTotal = spec.seconds;
+
+        // Rich 20-beat narrative bank so 30s (6), 50s (10), 1m (12), 1m30s (15), 2m (20) scale meaningfully!
+        const bank = mode === 'promosi'
+          ? [
+              { theme: 'paper', text: `Sering bingung mencari ${cleanTopic} yang bukan hanya bagus, tapi juga membawa ketenangan?`, kw: [cleanTopic, 'ketenangan'] },
+              { theme: 'night', text: `Setiap pilihan yang kita pakai hari ini mencerminkan niat kebaikan yang ingin kita jaga.`, kw: ['niat', 'kebaikan'] },
+              { theme: 'paper', text: `Fokuslah pada kualitas yang bertahan lama dan menemani ibadahmu dengan lebih khusyuk.`, kw: ['kualitas', 'khusyuk'] },
+              { theme: 'dusk', text: `Hadirnya ${cleanTopic} dirancang penuh ketelitian agar aktivitas harianmu terasa lebih ringan.`, kw: [cleanTopic, 'ringan'] },
+              { theme: 'paper', text: `Mulai dari bahan yang nyaman hingga detail kecil yang dibuat dengan sepenuh hati.`, kw: ['nyaman', 'sepenuh hati'] },
+              { theme: 'night', text: `Karena keberkahan lahir dari barang yang amanah serta bermanfaat bagi keluarga.`, kw: ['keberkahan', 'amanah'] },
+              { theme: 'dusk', text: `Bayangkan pagi yang tenang saat semua perlengkapan kebaikan sudah tertata rapi.`, kw: ['pagi', 'tertata'] },
+              { theme: 'paper', text: `Tidak perlu terburu-buru, pilihlah yang paling sesuai dengan kebutuhan hatimu.`, kw: ['kebutuhan', 'hatimu'] },
+              { theme: 'night', text: `Banyak sahabat sudah merasakan manfaat nyata dari ${cleanTopic} di rumah mereka.`, kw: ['manfaat', 'nyata'] },
+              { theme: 'paper', text: `Setiap rupiah yang dibelanjakan untuk kebaikan akan kembali menjadi jalan pahala.`, kw: ['kebaikan', 'pahala'] },
+              { theme: 'dusk', text: `Jadikan hadiah terbaik untuk diri sendiri maupun orang tua tercinta.`, kw: ['hadiah', 'orang tua'] },
+              { theme: 'paper', text: `Semoga ${cleanTopic} ini menjadi teman setia dalam langkah hijrah kita bersama.`, kw: ['teman setia', 'hijrah'] },
+              { theme: 'night', text: `Detail jahitan dan desainnya menjaga kesederhanaan tanpa menghilangkan keindahan.`, kw: ['kesederhanaan', 'keindahan'] },
+              { theme: 'paper', text: `Mudah digunakan kapan saja, baik di rumah, di masjid, maupun saat safar.`, kw: ['masjid', 'safar'] },
+              { theme: 'dusk', text: `Ketenangan itu sering berawal dari persiapan kecil yang kita hargai hari ini.`, kw: ['persiapan', 'hari ini'] },
+              { theme: 'paper', text: `Jika hati merasa cocok, jangan tunda niat baik yang sudah terlintas di dada.`, kw: ['niat baik', 'dada'] },
+              { theme: 'night', text: `Simpan video ini agar mudah mengingatnya saat dibutuhkan nanti.`, kw: ['Simpan', 'mengingatnya'] },
+              { theme: 'dusk', text: `Bagikan juga kepada sahabat yang mungkin sedang mencari inspirasi serupa.`, kw: ['Bagikan', 'inspirasi'] },
+              { theme: 'paper', text: `Doa terbaik untukmu: semoga setiap ikhtiarmu selalu dilapangkan rezekinya.`, kw: ['ikhtiarmu', 'rezekinya'] },
+              { theme: 'night', text: `Mulailah langkah kecil penuh berkah bersama ${cleanTopic} hari ini.`, kw: ['penuh berkah', cleanTopic] }
+            ]
+          : [
+              { theme: 'paper', text: `Hari-hari berjalan cepat, sudahkah kita menyiapkan hati untuk ${cleanTopic}?`, kw: ['hati', cleanTopic] },
+              { theme: 'night', text: `Sering kali kita sibuk merapikan agenda dunia, namun lupa menenangkan ruang di dalam jiwa.`, kw: ['menenangkan', 'jiwa'] },
+              { theme: 'paper', text: `Arahkan fokus hidupmu pada hal sederhana yang paling mendekatkan diri kepada Allah.`, kw: ['fokus', 'Allah'] },
+              { theme: 'dusk', text: `Persiapan ${cleanTopic} tidak harus langsung besar, cukup mulai dari satu kebiasaan kecil.`, kw: ['kebiasaan kecil', cleanTopic] },
+              { theme: 'paper', text: `Kurangi kebisingan layar sejenak, beri waktu hening untuk mendengar suara nurani.`, kw: ['waktu hening', 'nurani'] },
+              { theme: 'night', text: `Basahi lisan dengan doa-doa pendek dan istighfar sebelum malam menutup hari.`, kw: ['doa-doa', 'istighfar'] },
+              { theme: 'paper', text: `Maafkan luka yang lalu agar langkah menuju kebaikan terasa jauh lebih ringan.`, kw: ['Maafkan', 'ringan'] },
+              { theme: 'dusk', text: `Siapkan target lembut: satu halaman tilawah, satu sedekah tulus setiap pagi.`, kw: ['tilawah', 'sedekah'] },
+              { theme: 'paper', text: `Tidur lebih awal agar bangun di sepertiga malam terasa mudah dan penuh syukur.`, kw: ['sepertiga malam', 'syukur'] },
+              { theme: 'night', text: `Jaga kesehatan raga sebagai amanah berharga untuk menjalankan ibadah lebih lama.`, kw: ['amanah', 'ibadah'] },
+              { theme: 'dusk', text: `Ajak keluarga duduk sebentar, saling menguatkan dan mendoakan agar sampai bersama.`, kw: ['keluarga', 'mendoakan'] },
+              { theme: 'paper', text: `Tidak perlu sempurna di hari pertama, yang terpenting adalah ketulusan untuk istiqamah.`, kw: ['ketulusan', 'istiqamah'] },
+              { theme: 'night', text: `Allah tidak menilai seberapa cepat kita berlari, melainkan kesungguhan untuk mendekat.`, kw: ['kesungguhan', 'mendekat'] },
+              { theme: 'paper', text: `Latih kesabaran dari hal kecil di rumah, dari nada bicara hingga cara kita menunggu.`, kw: ['kesabaran', 'bicara'] },
+              { theme: 'dusk', text: `Jadikan setiap waktu luang sebagai ladang dzikir yang menenteramkan dada.`, kw: ['ladang dzikir', 'dada'] },
+              { theme: 'paper', text: `Bila suatu hari terasa berat, ingatlah bahwa doa tulus selalu menemukan jalannya.`, kw: ['doa tulus', 'jalannya'] },
+              { theme: 'night', text: `Tuliskan satu niat terbaikmu malam ini dan mintalah kekuatan untuk menepatinya.`, kw: ['niat terbaikmu', 'kekuatan'] },
+              { theme: 'dusk', text: `Simpan pengingat ini untuk menemani perjalanan hatimu di hari-hari mendatang.`, kw: ['pengingat', 'hatimu'] },
+              { theme: 'paper', text: `Bagikan kepada seseorang yang ingin kau ajak bertumbuh menuju kebaikan bersama.`, kw: ['Bagikan', 'kebaikan'] },
+              { theme: 'night', text: `Semoga Allah pertemukan kita dengan ${cleanTopic} dalam hati yang lapang dan damai.`, kw: ['lapang', 'damai'] }
+            ];
+
+        // Select evenly from bank (always keeping opener + closer)
+        let chosen = [];
+        if (mode === 'narasi' && customRaw && customRaw.trim()) {
+          const userLines = customRaw.split('\n').map(l => l.trim()).filter(Boolean);
+          for (let i = 0; i < count; i++) {
+            const line = userLines[i] || bank[i % bank.length].text;
+            const words = line.replace(/[.,!?"']/g, '').split(/\s+/).filter(w => w.length >= 5);
+            chosen.push({
+              theme: i % 3 === 1 ? 'night' : (i % 3 === 2 ? 'dusk' : 'paper'),
+              text: line,
+              kw: words.slice(0, 2)
+            });
+          }
+        } else {
+          for (let i = 0; i < count; i++) {
+            if (i === count - 1) {
+              chosen.push({ ...bank[bank.length - 1] });
+            } else {
+              const idx = Math.min(bank.length - 2, Math.floor((i / Math.max(1, count - 1)) * (bank.length - 1)));
+              chosen.push({ ...bank[idx] });
+            }
+          }
+        }
+
+        if (notes && notes.trim() && chosen.length > 0) {
+          chosen[chosen.length - 1].text = `${chosen[chosen.length - 1].text} ${notes.trim()}`;
+        }
+
+        // Distribute durations proportionally to word count so sum EXACTLY matches targetTotal!
+        const weights = chosen.map(item => Math.max(6, item.text.split(/\s+/).length));
+        const totalW = weights.reduce((a, b) => a + b, 0);
+        let running = 0;
+
+        return chosen.map((item, idx) => {
+          let dur;
+          if (idx === count - 1) {
+            dur = Number(Math.max(2.2, targetTotal - running).toFixed(2));
+          } else {
+            dur = Number(clamp((weights[idx] / totalW) * targetTotal, 2.5, 10).toFixed(2));
+            running += dur;
+          }
+          const motif = VISUAL_MOTIFS[idx % VISUAL_MOTIFS.length];
+          return {
+            id: idx + 1,
+            num: idx + 1,
+            motif,
+            theme: item.theme,
+            duration: dur,
+            text: item.text,
+            keywords: item.kw || [],
+            wordTimings: buildWordTimings(item.text, dur),
+            ttsBuffer: null
+          };
+        });
+      }
+
+      // =========================================================================
+      // 4. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        activeTab: 'ide',
+        mode: 'topik',
+        topic: 'persiapan puasa',
+        durationLabel: '1 mnt',
+        style: 'Felt Meja Hangat (Stop-motion Kain Felt)',
+        notes: '',
+        customNarasiRaw: '',
+        titles: [
+          '10 Hari Menuju Ramadan: Mulailah Dari Meja Kecilmu',
+          'Jangan Tunggu Sempurna Untuk Menyambut Puasa',
+          '3 Bekal Hati Sebelum Ramadan Mengetuk Pintu',
+          'Cara Sederhana Menyiapkan Jiwa Menuju Bulan Suci',
+          'Persiapan Puasa Dimulai Dari Niat yang Tenang'
+        ],
+        activeTitleIndex: 0,
+        hookText: '“Jangan tunggu Ramadan tiba baru siap…”',
+        hashtags: ['#persiapanpuasa', '#ramadan', '#motivasihidup', '#lenteramotion'],
+        scenes: [],
+        // AI engine
+        aiEngine: 'local',
+        geminiApiKey: '',
+        geminiModel: 'gemini-3.1-flash-lite',
+        rememberGeminiKey: false,
+        isGeneratingIdea: false,
+        // Audio & Mixer
+        selectedVoiceId: 'Orus',
+        selectedAmbienceId: 'rain',
+        bgMusicEnabled: true,
+        sfxEnabled: true,
+        volMusic: 0.55,
+        volAmbience: 0.45,
+        volSfx: 0.70,
+        voiceStatus: 'Siap',
+        customAudioUrl: null,
+        customAudioName: '',
+        customAudioBuffer: null,
+        hasGeminiTts: false,
+        hasEdgeTts: false,
+        edgeServerReady: false,
+        edgeVoiceOverride: 'auto',
+        // Studio Render
+        activeSceneIdx: 0,
+        isPlaying: false,
+        playAllMode: false,
+        autoNext: true,
+        currentTime: 0,
+        lastRafTime: 0,
+        lastTriggeredCueKey: '',
+        isExporting: false
+      };
+
+      state.scenes = buildScenesForDuration(state.topic, state.durationLabel, state.mode, '', '');
+
+      // =========================================================================
+      // 5. TOAST NOTIFICATION
+      // =========================================================================
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const styles = {
+          success: 'bg-white border-pine-700/30 text-pine-950',
+          warning: 'bg-white border-saffron-400/50 text-saffron-600',
+          error: 'bg-white border-rose-300 text-rose-800',
+          info: 'bg-white border-[#DED7C8] text-[#16201C]'
+        };
+        const icons = { success: '✅', warning: '⚠️', error: '❌', info: '✦' };
+        toast.className = `toast-enter pointer-events-auto flex items-start gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold ${styles[type] || styles.info}`;
+        toast.innerHTML = `<span class="shrink-0 mt-0.5">${icons[type] || '✦'}</span><span class="leading-snug">${escapeHtml(message)}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'all 0.2s ease';
+          setTimeout(() => toast.remove(), 220);
+        }, 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      async function copyTextToClipboard(text, msg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(msg, 'success');
+        } catch (e) {
+          showToast('Gagal menyalin ke clipboard.', 'warning');
+        }
+      }
+
+      // =========================================================================
+      // 6. WEB AUDIO ENGINE (Music Pad + Ambience + SFX + Voice Buffer -> exportDest)
+      // =========================================================================
+      const AudioEngine = {
+        ctx: null,
+        masterGain: null,
+        musicGain: null,
+        ambienceGain: null,
+        sfxGain: null,
+        voiceGain: null,
+        exportDest: null,
+        ambienceNodes: [],
+        musicTimer: null,
+        musicActive: false,
+        activeVoiceSource: null,
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            this.ctx = new AC();
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = 0.95;
+
+            this.musicGain = this.ctx.createGain();
+            this.ambienceGain = this.ctx.createGain();
+            this.sfxGain = this.ctx.createGain();
+            this.voiceGain = this.ctx.createGain();
+
+            this.updateVolumes();
+
+            this.musicGain.connect(this.masterGain);
+            this.ambienceGain.connect(this.masterGain);
+            this.sfxGain.connect(this.masterGain);
+            this.voiceGain.connect(this.masterGain);
+
+            this.masterGain.connect(this.ctx.destination);
+            this.exportDest = this.ctx.createMediaStreamDestination();
+            this.masterGain.connect(this.exportDest);
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+
+        updateVolumes() {
+          if (!this.ctx) return;
+          this.musicGain.gain.value = state.bgMusicEnabled ? state.volMusic * 0.45 : 0;
+          this.ambienceGain.gain.value = state.selectedAmbienceId !== 'none' ? state.volAmbience * 0.6 : 0;
+          this.sfxGain.gain.value = state.sfxEnabled ? state.volSfx * 0.85 : 0;
+          this.voiceGain.gain.value = 1.0;
+        },
+
+        async decodeFileOrBlob(arrayBuffer) {
+          const ctx = this.ensureContext();
+          if (!ctx) return null;
+          return await ctx.decodeAudioData(arrayBuffer);
+        },
+
+        stopVoiceBuffer() {
+          if (this.activeVoiceSource) {
+            try { this.activeVoiceSource.stop(); } catch (e) {}
+            try { this.activeVoiceSource.disconnect(); } catch (e) {}
+            this.activeVoiceSource = null;
+          }
+        },
+
+        playVoiceBuffer(audioBuffer, offsetSec = 0) {
+          this.stopVoiceBuffer();
+          if (!audioBuffer) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const src = ctx.createBufferSource();
+          src.buffer = audioBuffer;
+          src.connect(this.voiceGain);
+          const safeOffset = clamp(offsetSec, 0, Math.max(0, audioBuffer.duration - 0.05));
+          src.start(0, safeOffset);
+          this.activeVoiceSource = src;
+        },
+
+        startMusicPad() {
+          if (!state.bgMusicEnabled || this.musicActive) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          this.musicActive = true;
+
+          // Gentle spiritual chord progression: Dmaj7 -> Bm7 -> Gmaj7 -> A6
+          const chords = [
+            [146.83, 220.00, 277.18, 369.99],
+            [123.47, 185.00, 220.00, 293.66],
+            [98.00,  196.00, 246.94, 369.99],
+            [110.00, 220.00, 277.18, 329.63]
+          ];
+          let step = 0;
+
+          const triggerChord = () => {
+            if (!this.musicActive || !state.bgMusicEnabled) return;
+            const now = ctx.currentTime;
+            const notes = chords[step % chords.length];
+            step++;
+
+            notes.forEach((freq, nIdx) => {
+              // Warm pad voice
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = nIdx === 0 ? 'sine' : 'triangle';
+              osc.frequency.setValueAtTime(freq, now);
+              g.gain.setValueAtTime(0.001, now);
+              g.gain.linearRampToValueAtTime(nIdx === 0 ? 0.16 : 0.075, now + 0.65);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 2.75);
+              osc.connect(g);
+              g.connect(this.musicGain);
+              osc.start(now);
+              osc.stop(now + 2.8);
+
+              // Soft kalimba pluck arpeggio
+              const pluckStart = now + nIdx * 0.36;
+              const pOsc = ctx.createOscillator();
+              const pGain = ctx.createGain();
+              pOsc.type = 'sine';
+              pOsc.frequency.setValueAtTime(freq * 2, pluckStart);
+              pGain.gain.setValueAtTime(0.001, pluckStart);
+              pGain.gain.linearRampToValueAtTime(0.085, pluckStart + 0.02);
+              pGain.gain.exponentialRampToValueAtTime(0.001, pluckStart + 0.85);
+              pOsc.connect(pGain);
+              pGain.connect(this.musicGain);
+              pOsc.start(pluckStart);
+              pOsc.stop(pluckStart + 0.9);
+            });
+          };
+
+          triggerChord();
+          this.musicTimer = setInterval(triggerChord, 2600);
+        },
+
+        stopMusicPad() {
+          this.musicActive = false;
+          if (this.musicTimer) {
+            clearInterval(this.musicTimer);
+            this.musicTimer = null;
+          }
+        },
+
+        startAmbience(ambienceId) {
+          this.stopAmbience();
+          if (!ambienceId || ambienceId === 'none') return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+
+          const len = ctx.sampleRate * 2;
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const ch = buf.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < len; i++) {
+            const white = rand(i + 77) * 2 - 1;
+            b0 = 0.997 * b0 + white * 0.029;
+            b1 = 0.985 * b1 + white * 0.032;
+            b2 = 0.950 * b2 + white * 0.048;
+            ch[i] = (b0 + b1 + b2 + white * 0.04) * 0.38;
+          }
+
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          src.loop = true;
+
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+          gain.gain.value = 0.35;
+
+          if (ambienceId === 'rain') { filter.type = 'bandpass'; filter.frequency.value = 1100; filter.Q.value = 0.6; }
+          else if (ambienceId === 'morning') { filter.type = 'lowpass'; filter.frequency.value = 520; }
+          else if (ambienceId === 'ocean') { filter.type = 'lowpass'; filter.frequency.value = 400; gain.gain.value = 0.45; }
+          else if (ambienceId === 'campfire') { filter.type = 'bandpass'; filter.frequency.value = 680; }
+          else if (ambienceId === 'cafe') { filter.type = 'lowpass'; filter.frequency.value = 780; gain.gain.value = 0.25; }
+          else if (ambienceId === 'night') { filter.type = 'highpass'; filter.frequency.value = 2400; gain.gain.value = 0.12; }
+          else if (ambienceId === 'masjid') {
+            filter.type = 'lowpass';
+            filter.frequency.value = 340;
+            gain.gain.value = 0.2;
+            const osc = ctx.createOscillator();
+            const og = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = 146.83;
+            og.gain.value = 0.08;
+            osc.connect(og);
+            og.connect(this.ambienceGain);
+            osc.start();
+            this.ambienceNodes.push(osc, og);
+          }
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ambienceGain);
+          src.start();
+          this.ambienceNodes.push(src, filter, gain);
+        },
+
+        stopAmbience() {
+          this.ambienceNodes.forEach(n => {
+            try { n.stop && n.stop(); } catch (e) {}
+            try { n.disconnect && n.disconnect(); } catch (e) {}
+          });
+          this.ambienceNodes = [];
+        },
+
+        startBackgroundAudio() {
+          this.updateVolumes();
+          if (state.bgMusicEnabled) this.startMusicPad();
+          if (state.selectedAmbienceId !== 'none') this.startAmbience(state.selectedAmbienceId);
+        },
+
+        stopAllBackground() {
+          this.stopMusicPad();
+          this.stopAmbience();
+          this.stopVoiceBuffer();
+        },
+
+        playBounceThud(pitchFactor = 1) {
+          if (!state.sfxEnabled) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(175 * pitchFactor, now);
+          osc.frequency.exponentialRampToValueAtTime(62, now + 0.12);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.28, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(this.sfxGain);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        },
+
+        playCameraClick() {
+          if (!state.sfxEnabled) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const len = Math.floor(ctx.sampleRate * 0.045);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) ch[i] = (rand(i + 901) * 2 - 1) * Math.exp(-i / (len * 0.25));
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1850;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.32, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.sfxGain);
+          src.start(now);
+        },
+
+        playChime(freq = 528) {
+          if (!state.sfxEnabled) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.20, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.connect(gain);
+          gain.connect(this.sfxGain);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        },
+
+        playCurtainWhoosh() {
+          if (!state.sfxEnabled) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const len = Math.floor(ctx.sampleRate * 0.28);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) ch[i] = (rand(i + 4000) * 2 - 1) * Math.sin((i / len) * Math.PI);
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(320, now);
+          filter.frequency.linearRampToValueAtTime(950, now + 0.14);
+          filter.frequency.linearRampToValueAtTime(240, now + 0.28);
+          const gain = ctx.createGain();
+          gain.gain.value = 0.22;
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.sfxGain);
+          src.start(now);
+        }
+      };
+
+      // =========================================================================
+      // 7. HEADER TELEMETRY & TAB SWITCHING
+      // =========================================================================
+      function updateTelemetry() {
+        const totalSec = state.scenes.reduce((acc, s) => acc + Number(s.duration), 0);
+        document.getElementById('header-project-telemetry').textContent =
+          `Target: ${state.durationLabel} (${totalSec.toFixed(1)} dtk) • ${state.scenes.length} Adegan • 9:16 Vertikal`;
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.tab-panel').forEach(el => {
+          el.classList.toggle('hidden', el.id !== `panel-${tabName}`);
+        });
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const isActive = btn.dataset.tab === tabName;
+          const numEl = btn.querySelector('.tab-num');
+          if (isActive) {
+            btn.className = 'tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0F4C3A] text-white shadow-md shadow-pine-900/20 transition-all whitespace-nowrap cursor-pointer';
+            numEl.className = 'tab-num text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-white/20 text-amber-200';
+          } else {
+            btn.className = 'tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-pine-50 text-[#46544E] border border-[#E3DDD0] transition-all whitespace-nowrap cursor-pointer';
+            numEl.className = 'tab-num text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-[#F6F3EC] text-[#0F4C3A]';
+          }
+        });
+
+        if (tabName === 'narasi') renderTab2();
+        if (tabName === 'suara') renderTab3();
+        if (tabName === 'animasi') {
+          renderTab4();
+          drawStudioCanvas();
+        }
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // =========================================================================
+      // 8. TAB 1 LOGIC (CONCEPT, DURATION BLUEPRINT & GEMINI AI)
+      // =========================================================================
+      function renderBlueprint() {
+        const spec = DURATION_SPECS[state.durationLabel] || DURATION_SPECS['1 mnt'];
+        const styleInfo = STYLE_DEFINITIONS[state.style] || STYLE_DEFINITIONS['Felt Meja Hangat (Stop-motion Kain Felt)'];
+        const topic = (state.topic || 'persiapan puasa').trim();
+
+        document.getElementById('dur-detail-chip').textContent = `${spec.sceneCount} Adegan • ${spec.seconds} detik`;
+        document.getElementById('bp-topic').textContent = topic.charAt(0).toUpperCase() + topic.slice(1);
+        document.getElementById('bp-duration').textContent = `${spec.seconds} dtk`;
+        document.getElementById('bp-scenes').textContent = `${spec.sceneCount} scene`;
+        document.getElementById('bp-pace').textContent = `${(spec.seconds / spec.sceneCount).toFixed(1)}s/sc`;
+        document.getElementById('bp-style-name').textContent = styleInfo.shortName;
+        document.getElementById('bp-style-desc').textContent = styleInfo.desc;
+
+        const pal = document.getElementById('bp-palette');
+        pal.innerHTML = '';
+        styleInfo.palette.forEach(hex => {
+          const dot = document.createElement('span');
+          dot.className = 'w-4 h-4 rounded-full border border-white/40';
+          dot.style.background = hex;
+          pal.appendChild(dot);
+        });
+      }
+
+      function renderModeCards() {
+        document.querySelectorAll('.mode-card').forEach(card => {
+          const isSelected = card.dataset.mode === state.mode;
+          card.className = isSelected
+            ? 'mode-card text-left p-4 rounded-2xl border-2 border-[#0F4C3A] bg-pine-50 shadow-sm transition-all cursor-pointer flex flex-col justify-between gap-2'
+            : 'mode-card text-left p-4 rounded-2xl border-2 border-[#E6E0D3] bg-white hover:border-[#A7C4B8] transition-all cursor-pointer flex flex-col justify-between gap-2';
+        });
+
+        const wrap = document.getElementById('custom-narasi-wrap');
+        const label = document.getElementById('label-topik');
+        if (state.mode === 'narasi') {
+          wrap.classList.remove('hidden');
+          label.textContent = 'Tema Naskah Anda';
+        } else if (state.mode === 'promosi') {
+          wrap.classList.add('hidden');
+          label.textContent = 'Nama Produk / Karya / Program';
+        } else {
+          wrap.classList.add('hidden');
+          label.textContent = 'Topik Utama Video';
+        }
+      }
+
+      function renderDurationButtons() {
+        document.querySelectorAll('.dur-btn').forEach(btn => {
+          const isActive = btn.dataset.duration === state.durationLabel;
+          btn.className = isActive
+            ? 'dur-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-[#0F4C3A] text-white border border-[#0F4C3A] shadow-sm transition cursor-pointer'
+            : 'dur-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-[#FAF8F4] hover:bg-pine-50 text-[#46544E] border border-[#DDD6C7] transition cursor-pointer';
+        });
+        renderBlueprint();
+      }
+
+      function renderAiEngineControls() {
+        const isGemini = state.aiEngine === 'gemini';
+        const btnLocal = document.getElementById('btn-engine-local');
+        const btnGemini = document.getElementById('btn-engine-gemini');
+        const cfgBox = document.getElementById('gemini-config-box');
+        const badge = document.getElementById('ai-engine-badge');
+        const headerBadge = document.getElementById('header-ai-badge');
+
+        if (isGemini) {
+          btnLocal.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-[#5A6761] cursor-pointer';
+          btnGemini.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F4C3A] text-white cursor-pointer';
+          cfgBox.classList.remove('hidden');
+          badge.textContent = `Gemini (${state.geminiModel})`;
+          headerBadge.textContent = `Gemini AI • ${state.geminiModel}`;
+        } else {
+          btnLocal.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F4C3A] text-white cursor-pointer';
+          btnGemini.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-[#5A6761] cursor-pointer';
+          cfgBox.classList.add('hidden');
+          badge.textContent = 'Lokal (0 Token)';
+          headerBadge.textContent = 'Mode Lokal • 0 Token';
+        }
+      }
+
+      document.querySelectorAll('.mode-card').forEach(c => {
+        c.addEventListener('click', () => { state.mode = c.dataset.mode; renderModeCards(); });
+      });
+
+      document.querySelectorAll('.dur-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.durationLabel = b.dataset.duration;
+          renderDurationButtons();
+        });
+      });
+
+      document.getElementById('input-topik').addEventListener('input', e => { state.topic = e.target.value; renderBlueprint(); });
+      document.getElementById('select-gaya').addEventListener('change', e => { state.style = e.target.value; renderBlueprint(); });
+      document.getElementById('input-catatan').addEventListener('input', e => { state.notes = e.target.value; });
+      document.getElementById('input-custom-narasi').addEventListener('input', e => { state.customNarasiRaw = e.target.value; });
+
+      document.getElementById('btn-engine-local').addEventListener('click', () => { state.aiEngine = 'local'; renderAiEngineControls(); });
+      document.getElementById('btn-engine-gemini').addEventListener('click', () => { state.aiEngine = 'gemini'; renderAiEngineControls(); });
+
+      const toggleGeminiHeader = () => {
+        state.aiEngine = state.aiEngine === 'local' ? 'gemini' : 'local';
+        renderAiEngineControls();
+        if (state.aiEngine === 'gemini') {
+          switchTab('ide');
+          showToast('Masukkan Gemini API Key di Tab 1 untuk mengaktifkan AI.', 'info');
+        }
+      };
+      document.getElementById('btn-header-ai-toggle').addEventListener('click', toggleGeminiHeader);
+      document.getElementById('btn-header-ai-desktop').addEventListener('click', toggleGeminiHeader);
+
+      document.getElementById('btn-toggle-key-vis').addEventListener('click', () => {
+        const inp = document.getElementById('input-gemini-key');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('select-gemini-model').addEventListener('change', e => {
+        state.geminiModel = e.target.value;
+        renderAiEngineControls();
+      });
+
+      document.getElementById('input-gemini-key').addEventListener('input', e => {
+        state.geminiApiKey = e.target.value.trim();
+        if (state.rememberGeminiKey) {
+          try { localStorage.setItem('lentera_gemini_key', state.geminiApiKey); } catch (err) {}
+        }
+      });
+
+      document.getElementById('chk-remember-key').addEventListener('change', e => {
+        state.rememberGeminiKey = e.target.checked;
+        try {
+          if (state.rememberGeminiKey && state.geminiApiKey) localStorage.setItem('lentera_gemini_key', state.geminiApiKey);
+          else localStorage.removeItem('lentera_gemini_key');
+        } catch (err) {}
+      });
+
+      document.getElementById('btn-clear-gemini-key').addEventListener('click', () => {
+        state.geminiApiKey = '';
+        state.rememberGeminiKey = false;
+        document.getElementById('input-gemini-key').value = '';
+        document.getElementById('chk-remember-key').checked = false;
+        try { localStorage.removeItem('lentera_gemini_key'); } catch (err) {}
+        showToast('Gemini API Key dihapus.', 'info');
+      });
+
+      function extractInteractionText(data) {
+        if (data && Array.isArray(data.steps)) {
+          const modelSteps = data.steps.filter(s => s && s.type === 'model_output' && Array.isArray(s.content));
+          if (modelSteps.length > 0) {
+            return modelSteps[modelSteps.length - 1].content
+              .filter(c => c && c.type === 'text' && typeof c.text === 'string')
+              .map(c => c.text)
+              .join('');
+          }
+        }
+        return (data && typeof data.output_text === 'string') ? data.output_text : '';
+      }
+
+      function extractInteractionAudioBase64(data) {
+        if (data && Array.isArray(data.steps)) {
+          const modelSteps = data.steps.filter(s => s && s.type === 'model_output' && Array.isArray(s.content));
+          for (let i = modelSteps.length - 1; i >= 0; i--) {
+            const audioItem = modelSteps[i].content.find(c => c && c.type === 'audio' && c.data);
+            if (audioItem) return audioItem.data;
+          }
+        }
+        return null;
+      }
+
+      async function callGeminiInteractions(payload, allowFallback = true) {
+        const apiKey = document.getElementById('input-gemini-key').value.trim();
+        const sendReq = async (bodyObj) => {
+          const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+            body: JSON.stringify(bodyObj)
+          });
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const msg = (json.error && (json.error.message || json.error.status)) || `HTTP ${res.status}`;
+            const err = new Error(msg);
+            err.status = res.status;
+            throw err;
+          }
+          return json;
+        };
+
+        try {
+          return await sendReq(payload);
+        } catch (err) {
+          const isOverload = /high demand|overloaded|unavailable|503|429/i.test(err.message) || err.status === 503;
+          const fallbackChain = ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite'];
+          if (allowFallback && isOverload && !payload.response_format?.type?.includes('audio')) {
+            for (const fbModel of fallbackChain) {
+              if (fbModel !== payload.model) {
+                try {
+                  showToast(`${payload.model} sedang padat, mencoba otomatis ${fbModel}...`, 'info');
+                  return await sendReq({ ...payload, model: fbModel });
+                } catch (e2) { /* continue */ }
+              }
+            }
+          }
+          throw err;
+        }
+      }
+
+      document.getElementById('btn-test-gemini').addEventListener('click', async () => {
+        const apiKey = document.getElementById('input-gemini-key').value.trim();
+        if (!apiKey) { showToast('Masukkan API Key dulu.', 'warning'); return; }
+        const btn = document.getElementById('btn-test-gemini');
+        btn.disabled = true; btn.textContent = '⏳ Menguji...';
+        try {
+          const json = await callGeminiInteractions({
+            model: state.geminiModel,
+            input: 'Balas tepat dua kata: Koneksi berhasil.',
+            store: false
+          });
+          showToast(`Terhubung! (${extractInteractionText(json).slice(0, 32)})`, 'success');
+        } catch (err) {
+          showToast(`Gagal terhubung: ${err.message}`, 'error');
+        } finally {
+          btn.disabled = false; btn.textContent = '🔌 Tes Koneksi';
+        }
+      });
+
+      function generateLocalIdeaFromTab1() {
+        const rawTopic = document.getElementById('input-topik').value.trim() || 'persiapan puasa';
+        state.topic = rawTopic;
+        state.style = document.getElementById('select-gaya').value;
+        state.notes = document.getElementById('input-catatan').value.trim();
+        state.customNarasiRaw = document.getElementById('input-custom-narasi').value.trim();
+
+        const cap = rawTopic.charAt(0).toUpperCase() + rawTopic.slice(1);
+        const slug = rawTopic.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'dakwah';
+
+        state.titles = [
+          `${cap}: Mulailah Dari Langkah Tenang Hari Ini`,
+          `Jangan Tunggu Sempurna Untuk Menjalani ${cap}`,
+          `Bekal Hati Agar ${cap} Terasa Lebih Bermakna`,
+          `Refleksi Singkat Tentang ${cap} Untuk Jiwa`,
+          `${cap} Dimulai Dari Niat yang Lurus & Tenang`
+        ];
+        state.activeTitleIndex = 0;
+        state.hookText = `“Jangan tunggu waktu sempurna untuk ${rawTopic}…”`;
+        state.hashtags = [`#${slug}`, '#lenteramotion', '#motivasihidup', '#dakwahkreatif'];
+
+        state.scenes = buildScenesForDuration(rawTopic, state.durationLabel, state.mode, state.customNarasiRaw, state.notes);
+        state.activeSceneIdx = 0;
+        state.currentTime = 0;
+        state.hasGeminiTts = false;
+
+        updateTelemetry();
+        showToast(`Naskah ${state.scenes.length} adegan (${state.durationLabel}) siap!`, 'success');
+        switchTab('narasi');
+      }
+
+      async function generateGeminiIdeaFromTab1() {
+        const apiKey = document.getElementById('input-gemini-key').value.trim();
+        if (!apiKey) {
+          showToast('Isi Gemini API Key dahulu atau beralih ke Mode Lokal.', 'warning');
+          return;
+        }
+        const rawTopic = document.getElementById('input-topik').value.trim() || 'persiapan puasa';
+        state.topic = rawTopic;
+        state.style = document.getElementById('select-gaya').value;
+        state.notes = document.getElementById('input-catatan').value.trim();
+        state.customNarasiRaw = document.getElementById('input-custom-narasi').value.trim();
+
+        const spec = DURATION_SPECS[state.durationLabel] || DURATION_SPECS['1 mnt'];
+        const btn = document.getElementById('btn-generate-ide');
+        state.isGeneratingIdea = true;
+        btn.disabled = true;
+        btn.innerHTML = `<span>⏳ Gemini menyusun ${spec.sceneCount} adegan (${spec.seconds} dtk)...</span>`;
+
+        const schema = {
+          type: 'object',
+          properties: {
+            titles: { type: 'array', items: { type: 'string' } },
+            hookText: { type: 'string' },
+            hashtags: { type: 'array', items: { type: 'string' } },
+            scenes: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  theme: { type: 'string', enum: ['paper', 'night', 'dusk'] },
+                  duration: { type: 'number' },
+                  text: { type: 'string' },
+                  keywords: { type: 'array', items: { type: 'string' } }
+                },
+                required: ['theme', 'duration', 'text', 'keywords']
+              }
+            }
+          },
+          required: ['titles', 'hookText', 'hashtags', 'scenes']
+        };
+
+        const promptInput = [
+          `Buat naskah video dakwah/motivasi vertikal 9:16 berbahasa Indonesia yang menyentuh hati.`,
+          `Mode: ${state.mode} | Topik: ${rawTopic} | Gaya: ${state.style}`,
+          `WAJIB TEPAT ${spec.sceneCount} adegan (scenes) dengan total durasi mendekati ${spec.seconds} detik (rata-rata ${(spec.seconds / spec.sceneCount).toFixed(1)} detik per scene).`,
+          state.notes ? `Ajakan penutup / catatan: ${state.notes}` : '',
+          state.mode === 'narasi' && state.customNarasiRaw ? `Gunakan materi naskah ini:\n${state.customNarasiRaw}` : '',
+          `Buat 5 judul, 1 hookText singkat, 4 hashtags, dan ${spec.sceneCount} scenes.`
+        ].filter(Boolean).join('\n');
+
+        try {
+          const json = await callGeminiInteractions({
+            model: state.geminiModel,
+            input: promptInput,
+            store: false,
+            response_format: { type: 'text', mime_type: 'application/json', schema }
+          });
+          const parsed = JSON.parse(extractInteractionText(json));
+          state.titles = (parsed.titles || []).slice(0, 5);
+          while (state.titles.length < 5) state.titles.push(`${rawTopic} — Bagian ${state.titles.length + 1}`);
+          state.activeTitleIndex = 0;
+          state.hookText = parsed.hookText || `“${state.titles[0]}”`;
+          state.hashtags = (parsed.hashtags || ['#dakwah', '#lenteramotion']).slice(0, 5);
+
+          // Normalize scene count and scale durations so total equals target spec.seconds
+          const rawScenes = [];
+          for (let i = 0; i < spec.sceneCount; i++) {
+            const src = parsed.scenes[i] || parsed.scenes[parsed.scenes.length - 1];
+            rawScenes.push({
+              theme: ['paper', 'night', 'dusk'].includes(src.theme) ? src.theme : (i % 2 === 0 ? 'paper' : 'night'),
+              rawDur: clamp(Number(src.duration) || (spec.seconds / spec.sceneCount), 2.5, 12),
+              text: String(src.text || '').trim() || `Pesan ke-${i + 1} tentang ${rawTopic}.`,
+              keywords: Array.isArray(src.keywords) ? src.keywords.slice(0, 2) : []
+            });
+          }
+          const rawSum = rawScenes.reduce((a, b) => a + b.rawDur, 0);
+          let running = 0;
+          state.scenes = rawScenes.map((s, idx) => {
+            const dur = idx === spec.sceneCount - 1
+              ? Number(Math.max(2.0, spec.seconds - running).toFixed(2))
+              : Number(clamp((s.rawDur / rawSum) * spec.seconds, 2.2, 12).toFixed(2));
+            running += dur;
+            return {
+              id: idx + 1,
+              num: idx + 1,
+              motif: VISUAL_MOTIFS[idx % VISUAL_MOTIFS.length],
+              theme: s.theme,
+              duration: dur,
+              text: s.text,
+              keywords: s.keywords,
+              wordTimings: buildWordTimings(s.text, dur),
+              ttsBuffer: null
+            };
+          });
+
+          state.activeSceneIdx = 0;
+          state.currentTime = 0;
+          state.hasGeminiTts = false;
+          updateTelemetry();
+          showToast(`Gemini AI menyusun ${state.scenes.length} adegan (${spec.seconds} dtk)!`, 'success');
+          switchTab('narasi');
+        } catch (err) {
+          showToast(`Gagal memanggil Gemini API: ${err.message}`, 'error');
+        } finally {
+          state.isGeneratingIdea = false;
+          btn.disabled = false;
+          btn.innerHTML = '<span>✨ Susun Naskah Sesuai Durasi &amp; Lanjut →</span>';
+        }
+      }
+
+      document.getElementById('btn-generate-ide').addEventListener('click', () => {
+        if (state.isGeneratingIdea) return;
+        if (state.aiEngine === 'gemini') generateGeminiIdeaFromTab1();
+        else generateLocalIdeaFromTab1();
+      });
+
+      // =========================================================================
+      // 9. TAB 2 LOGIC (STORYBOARD ADEGAN)
+      // =========================================================================
+      function renderTab2() {
+        const styleInfo = STYLE_DEFINITIONS[state.style] || STYLE_DEFINITIONS['Felt Meja Hangat (Stop-motion Kain Felt)'];
+        const totalSec = state.scenes.reduce((a, s) => a + Number(s.duration), 0);
+
+        document.getElementById('narasi-style-badge').textContent = `🎨 ${styleInfo.shortName}`;
+        document.getElementById('narasi-runtime-badge').textContent =
+          `⏱️ Total ${totalSec.toFixed(1)} dtk (Target ${state.durationLabel} • ${state.scenes.length} Adegan)`;
+        document.getElementById('narasi-active-title').textContent = state.titles[state.activeTitleIndex] || state.titles[0];
+        document.getElementById('narasi-scene-count-label').textContent = state.scenes.length;
+
+        const grid = document.getElementById('title-cards-grid');
+        grid.innerHTML = '';
+        state.titles.forEach((title, idx) => {
+          const isActive = idx === state.activeTitleIndex;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isActive
+            ? 'text-left p-3.5 rounded-2xl bg-[#0F4C3A] text-white border-2 border-[#0F4C3A] shadow-md flex flex-col justify-between gap-2 transition cursor-pointer'
+            : 'text-left p-3.5 rounded-2xl bg-[#FAF8F4] hover:bg-pine-50 text-[#16201C] border border-[#E2DDD0] flex flex-col justify-between gap-2 transition cursor-pointer';
+          btn.innerHTML = `
+            <span class="text-xs font-bold leading-snug">${escapeHtml(title)}</span>
+            <span class="inline-flex self-start px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+              isActive ? 'bg-amber-400 text-[#16201C]' : 'bg-white text-[#0F4C3A] border border-[#DDD6C7]'
+            }">${isActive ? '✓ Aktif' : 'Pilih'}</span>
+          `;
+          btn.addEventListener('click', () => {
+            state.activeTitleIndex = idx;
+            state.hookText = `“${title.split(':')[0]}…”`;
+            renderTab2();
+          });
+          grid.appendChild(btn);
+        });
+
+        document.getElementById('summary-style-title').textContent = `Gaya Visual: ${styleInfo.shortName}`;
+        document.getElementById('summary-style-pace').textContent = `Pace: ${styleInfo.pace}`;
+        document.getElementById('summary-style-desc').textContent = styleInfo.desc;
+
+        const palWrap = document.getElementById('summary-style-palette');
+        palWrap.innerHTML = '';
+        styleInfo.palette.forEach(hex => {
+          const s = document.createElement('span');
+          s.className = 'w-6 h-6 rounded-full border border-black/10 shadow-inner';
+          s.style.background = hex;
+          s.title = hex;
+          palWrap.appendChild(s);
+        });
+
+        document.getElementById('hook-thumbnail-text').textContent = state.hookText;
+        const hashWrap = document.getElementById('hashtags-container');
+        hashWrap.innerHTML = '';
+        state.hashtags.forEach(tag => {
+          const sp = document.createElement('span');
+          sp.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-pine-50 text-pine-900 border border-pine-100';
+          sp.textContent = tag;
+          hashWrap.appendChild(sp);
+        });
+
+        const list = document.getElementById('scenes-dynamic-list');
+        list.innerHTML = '';
+        const themePill = {
+          paper: 'bg-amber-50 text-amber-800 border-amber-200',
+          night: 'bg-slate-800 text-slate-100 border-slate-700',
+          dusk: 'bg-orange-100 text-orange-800 border-orange-200'
+        };
+        state.scenes.forEach((sc, idx) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-2xl bg-[#FAF8F4] border border-[#E6E0D3] hover:border-[#0F4C3A] transition flex flex-col justify-between gap-2 cursor-pointer';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-[#0F4C3A] text-white text-xs font-extrabold flex items-center justify-center">${sc.num}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${themePill[sc.theme] || themePill.paper}">${sc.theme}</span>
+                <span class="text-xs font-bold text-[#5A6761] tabular-nums">${Number(sc.duration).toFixed(2)} dtk</span>
+              </div>
+              <span class="text-[11px] font-bold text-saffron-600">★ ${escapeHtml((sc.keywords || []).join(', '))}</span>
+            </div>
+            <p class="text-sm font-semibold text-[#16201C] leading-snug">${escapeHtml(sc.text)}</p>
+          `;
+          card.addEventListener('click', () => {
+            state.activeSceneIdx = idx;
+            state.currentTime = 0;
+            switchTab('animasi');
+          });
+          list.appendChild(card);
+        });
+      }
+
+      document.getElementById('btn-copy-hook').addEventListener('click', () => {
+        copyTextToClipboard(`${state.hookText}\n${state.hashtags.join(' ')}`, 'Hook & tagar disalin!');
+      });
+      document.getElementById('btn-goto-suara').addEventListener('click', () => switchTab('suara'));
+      document.getElementById('btn-goto-animasi-direct').addEventListener('click', () => switchTab('animasi'));
+
+      // =========================================================================
+      // 10. TAB 3 LOGIC (SUARA, MUSIK, GEMINI TTS & MIC/UPLOAD DECODING)
+      // =========================================================================
+      let cachedVoices = [];
+      function refreshSpeechVoices() {
+        if ('speechSynthesis' in window) cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+      refreshSpeechVoices();
+      if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = refreshSpeechVoices;
+      }
+
+      function pickIndonesianVoice(profile) {
+        refreshSpeechVoices();
+        const idVoices = cachedVoices.filter(v => (v.lang || '').toLowerCase().startsWith('id'));
+        if (idVoices.length > 0) {
+          const idx = VOICES.findIndex(v => v.id === profile.id);
+          return idVoices[Math.max(0, idx) % idVoices.length];
+        }
+        return cachedVoices[0] || null;
+      }
+
+      function setVoiceStatus(status) {
+        state.voiceStatus = status;
+        const badge = document.getElementById('voice-status-badge');
+        badge.textContent = status;
+        badge.className = status === 'Memutar...'
+          ? 'px-3 py-1 rounded-full text-xs font-bold bg-saffron-100 text-saffron-600 animate-pulse'
+          : 'px-3 py-1 rounded-full text-xs font-bold bg-pine-100 text-pine-900';
+      }
+
+      function speakBrowserText(text, profile, onEnd) {
+        if (!('speechSynthesis' in window)) {
+          showToast('Browser tidak mendukung Web Speech API.', 'warning');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'id-ID';
+        const v = pickIndonesianVoice(profile);
+        if (v) utter.voice = v;
+        utter.pitch = profile.pitch;
+        utter.rate = profile.rate;
+        utter.onstart = () => setVoiceStatus('Memutar...');
+        utter.onend = () => { setVoiceStatus('Selesai'); if (onEnd) onEnd(); };
+        utter.onerror = () => { setVoiceStatus('Siap'); };
+        window.speechSynthesis.speak(utter);
+      }
+
+      function getEdgeParamsForProfile(profile) {
+        const voice = state.edgeVoiceOverride !== 'auto'
+          ? state.edgeVoiceOverride
+          : (profile.gender === 'Wanita' ? 'id-ID-GadisNeural' : 'id-ID-ArdiNeural');
+        const ratePct = Math.round((profile.rate - 1.0) * 100);
+        const pitchHz = Math.round((profile.pitch - (profile.gender === 'Wanita' ? 1.15 : 0.90)) * 28);
+        return {
+          voice,
+          rate: `${ratePct >= 0 ? '+' : ''}${ratePct}%`,
+          pitch: `${pitchHz >= 0 ? '+' : ''}${pitchHz}Hz`
+        };
+      }
+
+      async function checkEdgeServerHealth() {
+        const isLocalHost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+        if (isLocalHost) {
+          try {
+            const res = await fetch('/api/health');
+            const ct = res.headers.get('content-type') || '';
+            if (res.ok && ct.includes('application/json')) {
+              const data = await res.json();
+              state.edgeServerReady = Boolean(data && data.edge_tts);
+            } else {
+              state.edgeServerReady = false;
+            }
+          } catch (err) {
+            state.edgeServerReady = false;
+          }
+        } else {
+          state.edgeServerReady = false;
+        }
+        const badge = document.getElementById('edge-tts-status');
+        if (badge) {
+          if (state.edgeServerReady) {
+            badge.textContent = state.hasEdgeTts ? '✓ Siap di Video' : '✓ Server Siap';
+            badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-pine-100 text-pine-900';
+          } else {
+            badge.textContent = isLocalHost ? 'Jalankan server.py' : 'Khusus Mode Lokal';
+            badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
+          }
+        }
+      }
+
+      async function fetchEdgeTtsAudioBuffer(text, profile) {
+        const params = getEdgeParamsForProfile(profile);
+        const res = await fetch('/api/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, ...params })
+        });
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => ({}));
+          throw new Error(errJson.error || `HTTP ${res.status}`);
+        }
+        const ab = await res.arrayBuffer();
+        const decoded = await AudioEngine.decodeFileOrBlob(ab);
+        return { decoded, rawBlob: new Blob([ab], { type: 'audio/mpeg' }) };
+      }
+
+      function sliceAudioBuffer(fullBuf, startSec, endSec) {
+        const ctx = AudioEngine.ensureContext();
+        const sr = fullBuf.sampleRate;
+        const sFrame = clamp(Math.floor(startSec * sr), 0, fullBuf.length - 1);
+        const eFrame = clamp(Math.ceil(endSec * sr), sFrame + 1, fullBuf.length);
+        const frameCount = Math.max(1, eFrame - sFrame);
+        const sliced = ctx.createBuffer(fullBuf.numberOfChannels, frameCount, sr);
+        for (let ch = 0; ch < fullBuf.numberOfChannels; ch++) {
+          const srcData = fullBuf.getChannelData(ch).subarray(sFrame, eFrame);
+          sliced.copyToChannel(srcData, ch, 0);
+        }
+        return sliced;
+      }
+
+      async function fetchEdgeTtsBatch(texts, profile) {
+        const params = getEdgeParamsForProfile(profile);
+        const res = await fetch('/api/tts-batch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ texts, ...params })
+        });
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => ({}));
+          throw new Error(errJson.error || `HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const binStr = atob(data.audio_base64);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        const rawBlob = new Blob([bytes.buffer], { type: 'audio/mpeg' });
+        const fullBuffer = await AudioEngine.decodeFileOrBlob(bytes.buffer.slice(0));
+        return { fullBuffer, rawBlob, boundaries: data.boundaries || [] };
+      }
+
+      function renderTab3() {
+        const vGrid = document.getElementById('voices-grid');
+        vGrid.innerHTML = '';
+        VOICES.forEach(v => {
+          const isSel = v.id === state.selectedVoiceId;
+          const card = document.createElement('div');
+          card.className = isSel
+            ? 'p-3 rounded-2xl bg-pine-50 border-2 border-[#0F4C3A] flex items-center justify-between gap-2 cursor-pointer transition'
+            : 'p-3 rounded-2xl bg-[#FAF8F4] hover:bg-pine-50/50 border border-[#E6E0D3] flex items-center justify-between gap-2 cursor-pointer transition';
+          card.innerHTML = `
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-xs sm:text-sm text-[#16201C] truncate">${v.name}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${v.gender === 'Pria' ? 'bg-sky-100 text-sky-800' : 'bg-rose-100 text-rose-800'}">${v.gender}</span>
+              </div>
+              <p class="text-[11px] text-[#5A6761] truncate">${v.tone}</p>
+            </div>
+            <button type="button" class="test-v w-7 h-7 rounded-lg flex items-center justify-center shrink-0 cursor-pointer ${
+              isSel ? 'bg-[#0F4C3A] text-white' : 'bg-white border border-[#DDD6C7] text-[#0F4C3A]'
+            }">▶</button>
+          `;
+          card.addEventListener('click', async e => {
+            state.selectedVoiceId = v.id;
+            renderTab3();
+            if (e.target.closest('.test-v')) {
+              const sample = `Assalamualaikum, saya ${v.name}. Mari siapkan hati menuju kebaikan.`;
+              if (state.edgeServerReady) {
+                try {
+                  setVoiceStatus('Memutar...');
+                  const { decoded } = await fetchEdgeTtsAudioBuffer(sample, v);
+                  AudioEngine.playVoiceBuffer(decoded, 0);
+                  setTimeout(() => setVoiceStatus('Siap'), Math.ceil(decoded.duration * 1000) + 100);
+                } catch (err) {
+                  speakBrowserText(sample, v);
+                }
+              } else {
+                speakBrowserText(sample, v);
+              }
+            }
+          });
+          vGrid.appendChild(card);
+        });
+
+        const aGrid = document.getElementById('ambience-grid');
+        aGrid.innerHTML = '';
+        AMBIENCES.forEach(a => {
+          const isSel = a.id === state.selectedAmbienceId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isSel
+            ? 'p-3 rounded-2xl bg-[#0F4C3A] text-white font-bold text-xs flex flex-col items-center gap-1 text-center cursor-pointer transition shadow-sm'
+            : 'p-3 rounded-2xl bg-[#FAF8F4] hover:bg-pine-50 text-[#16201C] border border-[#E6E0D3] font-semibold text-xs flex flex-col items-center gap-1 text-center cursor-pointer transition';
+          btn.innerHTML = `<span class="text-lg">${a.icon}</span><span>${a.name}</span>`;
+          btn.addEventListener('click', () => {
+            state.selectedAmbienceId = a.id;
+            renderTab3();
+            if (AudioEngine.musicActive || AudioEngine.ambienceNodes.length > 0) {
+              AudioEngine.startBackgroundAudio();
+            }
+          });
+          aGrid.appendChild(btn);
+        });
+
+        const activeVoice = VOICES.find(v => v.id === state.selectedVoiceId) || VOICES[0];
+        const activeAmb = AMBIENCES.find(a => a.id === state.selectedAmbienceId) || AMBIENCES[0];
+        document.getElementById('selected-voice-label').textContent = `${activeVoice.name} (${activeVoice.gender})`;
+        document.getElementById('selected-ambience-label').textContent = activeAmb.name;
+        document.getElementById('chk-bg-music').checked = state.bgMusicEnabled;
+        document.getElementById('select-edge-voice').value = state.edgeVoiceOverride;
+        checkEdgeServerHealth();
+
+        const ttsStatus = document.getElementById('gemini-tts-status');
+        if (state.hasGeminiTts) {
+          ttsStatus.textContent = '✓ Gemini TTS Siap';
+        } else {
+          ttsStatus.textContent = 'Opsional: Gemini TTS';
+        }
+      }
+
+      document.getElementById('select-edge-voice').addEventListener('change', e => {
+        state.edgeVoiceOverride = e.target.value;
+      });
+
+      document.getElementById('btn-generate-edge-tts').addEventListener('click', async () => {
+        if (!state.edgeServerReady) {
+          await checkEdgeServerHealth();
+          if (!state.edgeServerReady) {
+            showToast('Server Edge TTS belum terdeteksi. Pastikan menjalankan server.py di port 8095.', 'warning');
+            return;
+          }
+        }
+        const btn = document.getElementById('btn-generate-edge-tts');
+        btn.disabled = true;
+        const v = VOICES.find(x => x.id === state.selectedVoiceId) || VOICES[0];
+
+        try {
+          btn.textContent = `⏳ Menggenerate ${state.scenes.length} adegan sekaligus (1 koneksi)...`;
+          const texts = state.scenes.map(s => s.text);
+          const { fullBuffer, rawBlob, boundaries } = await fetchEdgeTtsBatch(texts, v);
+          const totalDur = fullBuffer.duration;
+          const n = state.scenes.length;
+
+          if (boundaries.length === n) {
+            for (let i = 0; i < n; i++) {
+              const startS = Math.max(0, boundaries[i].start - 0.04);
+              const endS = i < n - 1
+                ? Math.min(totalDur, Math.max(boundaries[i].end + 0.06, boundaries[i + 1].start - 0.02))
+                : totalDur;
+              const sliceBuf = sliceAudioBuffer(fullBuffer, startS, endS);
+              const sc = state.scenes[i];
+              sc.ttsBuffer = sliceBuf;
+              sc.duration = Number(Math.max(2.2, sliceBuf.duration + 0.25).toFixed(2));
+              sc.wordTimings = buildWordTimings(sc.text, sc.duration);
+            }
+          } else {
+            // Fallback proportional slicing by character weights if boundary count differs
+            const charWeights = texts.map(t => Math.max(10, t.length));
+            const sumW = charWeights.reduce((a, b) => a + b, 0);
+            let cursor = 0;
+            for (let i = 0; i < n; i++) {
+              const segDur = (charWeights[i] / sumW) * totalDur;
+              const endS = i === n - 1 ? totalDur : Math.min(totalDur, cursor + segDur);
+              const sliceBuf = sliceAudioBuffer(fullBuffer, cursor, endS);
+              cursor = endS;
+              const sc = state.scenes[i];
+              sc.ttsBuffer = sliceBuf;
+              sc.duration = Number(Math.max(2.2, sliceBuf.duration + 0.25).toFixed(2));
+              sc.wordTimings = buildWordTimings(sc.text, sc.duration);
+            }
+          }
+
+          state.hasEdgeTts = true;
+          state.hasGeminiTts = false;
+          const previewUrl = URL.createObjectURL(rawBlob);
+          const player = document.getElementById('audio-preview-player');
+          player.src = previewUrl;
+          document.getElementById('custom-audio-name').textContent = `✓ Edge TTS (${getEdgeParamsForProfile(v).voice} • ${n} Adegan Utuh)`;
+          updateTelemetry();
+          renderTab3();
+          showToast(`Berhasil! ${n} adegan suara Edge Neural TTS siap & masuk ke .webm!`, 'success');
+        } catch (err) {
+          showToast(`Gagal generate Edge TTS: ${err.message}`, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '✨ Generate Suara Gratis Semua Adegan (Edge TTS)';
+        }
+      });
+
+      document.getElementById('chk-bg-music').addEventListener('change', e => {
+        state.bgMusicEnabled = e.target.checked;
+        AudioEngine.updateVolumes();
+        if (!state.bgMusicEnabled) AudioEngine.stopMusicPad();
+      });
+
+      document.getElementById('btn-test-ambience').addEventListener('click', () => {
+        if (AudioEngine.musicActive || AudioEngine.ambienceNodes.length > 0) {
+          AudioEngine.stopAllBackground();
+          showToast('Audio musik & suasana dihentikan.', 'info');
+        } else {
+          AudioEngine.startBackgroundAudio();
+          showToast('Memutar musik latar & suasana terpilih.', 'success');
+        }
+      });
+
+      document.getElementById('btn-generate-voice').addEventListener('click', () => {
+        const v = VOICES.find(x => x.id === state.selectedVoiceId) || VOICES[0];
+        AudioEngine.startBackgroundAudio();
+        const fullText = state.scenes.map(s => s.text).join(' ');
+        speakBrowserText(fullText, v, () => AudioEngine.stopAllBackground());
+      });
+
+      document.getElementById('btn-stop-voice').addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        AudioEngine.stopAllBackground();
+        setVoiceStatus('Siap');
+      });
+
+      // Gemini TTS (Real WAV per scene -> Decoded AudioBuffer!)
+      document.getElementById('btn-generate-gemini-tts').addEventListener('click', async () => {
+        const apiKey = document.getElementById('input-gemini-key').value.trim();
+        if (!apiKey) {
+          showToast('Aktifkan Gemini AI & masukkan API Key di Tab 1 terlebih dahulu.', 'warning');
+          switchTab('ide');
+          state.aiEngine = 'gemini';
+          renderAiEngineControls();
+          return;
+        }
+        const btn = document.getElementById('btn-generate-gemini-tts');
+        btn.disabled = true;
+        const v = VOICES.find(x => x.id === state.selectedVoiceId) || VOICES[0];
+
+        try {
+          let doneCount = 0;
+          for (let i = 0; i < state.scenes.length; i++) {
+            const sc = state.scenes[i];
+            btn.textContent = `⏳ Menggenerate Suara Scene ${i + 1}/${state.scenes.length}...`;
+            const json = await callGeminiInteractions({
+              model: 'gemini-3.8-flash-lite-tts',
+              input: [{
+                type: 'user_input',
+                content: [{
+                  type: 'text',
+                  text: sc.text,
+                  annotations: [{
+                    type: 'speech_metadata',
+                    style: 'warm, calm, clear Indonesian motivational narration'
+                  }]
+                }]
+              }],
+              response_format: { type: 'audio' },
+              generation_config: { speech_config: [{ voice: v.id }] },
+              store: false
+            });
+
+            const b64 = extractInteractionAudioBase64(json);
+            if (b64) {
+              const binStr = atob(b64);
+              const bytes = new Uint8Array(binStr.length);
+              for (let k = 0; k < binStr.length; k++) bytes[k] = binStr.charCodeAt(k);
+              const decoded = await AudioEngine.decodeFileOrBlob(bytes.buffer);
+              if (decoded) {
+                sc.ttsBuffer = decoded;
+                sc.duration = Number(Math.max(2.2, decoded.duration + 0.35).toFixed(2));
+                sc.wordTimings = buildWordTimings(sc.text, sc.duration);
+                doneCount++;
+              }
+            }
+          }
+          state.hasGeminiTts = doneCount > 0;
+          updateTelemetry();
+          renderTab3();
+          showToast(`${doneCount} adegan suara WAV Gemini TTS siap & akan terekam ke .webm!`, 'success');
+        } catch (err) {
+          showToast(`Gagal generate Gemini TTS: ${err.message}`, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '✨ Generate Suara AI Semua Adegan (Gemini TTS)';
+        }
+      });
+
+      // Upload Audio -> Decode into AudioBuffer for .webm export!
+      document.getElementById('audio-upload-input').addEventListener('change', async e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (state.customAudioUrl) URL.revokeObjectURL(state.customAudioUrl);
+        state.customAudioUrl = URL.createObjectURL(file);
+        state.customAudioName = file.name;
+        const player = document.getElementById('audio-preview-player');
+        player.src = state.customAudioUrl;
+        document.getElementById('custom-audio-name').textContent = `✓ ${file.name} (Masuk ke .webm)`;
+        document.getElementById('btn-clear-audio').classList.remove('hidden');
+
+        try {
+          const ab = await file.arrayBuffer();
+          state.customAudioBuffer = await AudioEngine.decodeFileOrBlob(ab);
+          showToast(`Audio "${file.name}" didekode & siap masuk ke video .webm!`, 'success');
+        } catch (err) {
+          showToast('File diputar di preview, namun format gagal didekode Web Audio.', 'warning');
+        }
+      });
+
+      document.getElementById('btn-clear-audio').addEventListener('click', () => {
+        if (state.customAudioUrl) URL.revokeObjectURL(state.customAudioUrl);
+        state.customAudioUrl = null;
+        state.customAudioName = '';
+        state.customAudioBuffer = null;
+        const player = document.getElementById('audio-preview-player');
+        player.removeAttribute('src');
+        player.load();
+        document.getElementById('custom-audio-name').textContent = 'Belum ada suara rekaman/upload';
+        document.getElementById('btn-clear-audio').classList.add('hidden');
+      });
+
+      let micRecorder = null, micStream = null, micChunks = [], isRecordingMic = false;
+      document.getElementById('btn-mic-record').addEventListener('click', async () => {
+        const btnText = document.getElementById('mic-btn-text');
+        const dot = document.getElementById('mic-dot');
+        if (!isRecordingMic) {
+          try {
+            micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            micChunks = [];
+            micRecorder = new MediaRecorder(micStream);
+            micRecorder.ondataavailable = ev => { if (ev.data && ev.data.size > 0) micChunks.push(ev.data); };
+            micRecorder.onstop = async () => {
+              const blob = new Blob(micChunks, { type: micRecorder.mimeType || 'audio/webm' });
+              if (state.customAudioUrl) URL.revokeObjectURL(state.customAudioUrl);
+              state.customAudioUrl = URL.createObjectURL(blob);
+              state.customAudioName = 'Rekaman_Suara.webm';
+              document.getElementById('audio-preview-player').src = state.customAudioUrl;
+              document.getElementById('custom-audio-name').textContent = '✓ Rekaman Mikrofon (Masuk ke .webm)';
+              document.getElementById('btn-clear-audio').classList.remove('hidden');
+              try {
+                const ab = await blob.arrayBuffer();
+                state.customAudioBuffer = await AudioEngine.decodeFileOrBlob(ab);
+              } catch (err) {}
+              if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+              showToast('Rekaman suara tersimpan & siap digabung ke video .webm!', 'success');
+            };
+            micRecorder.start();
+            isRecordingMic = true;
+            btnText.textContent = '⏹ Hentikan Rekaman';
+            dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping';
+          } catch (err) {
+            showToast('Akses mikrofon ditolak atau tidak tersedia.', 'error');
+          }
+        } else {
+          if (micRecorder && micRecorder.state !== 'inactive') micRecorder.stop();
+          isRecordingMic = false;
+          btnText.textContent = 'Rekam Langsung dari Mikrofon';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+        }
+      });
+
+      document.getElementById('btn-goto-animasi').addEventListener('click', () => switchTab('animasi'));
+
+      // =========================================================================
+      // 11. TAB 4 LOGIC (STUDIO RENDER — ALL SCENES, REAL AUDIO EXPORT)
+      // =========================================================================
+      function renderTab4() {
+        const totalSec = state.scenes.reduce((a, s) => a + Number(s.duration), 0);
+        const styleInfo = STYLE_DEFINITIONS[state.style] || STYLE_DEFINITIONS['Felt Meja Hangat (Stop-motion Kain Felt)'];
+
+        document.getElementById('anim-total-scenes-count').textContent = state.scenes.length;
+        document.getElementById('anim-total-dur-badge').textContent = `Total: ${totalSec.toFixed(1)} dtk`;
+        document.getElementById('btn-preview-end-num').textContent = state.scenes.length;
+        document.getElementById('monitor-style-label').textContent = styleInfo.shortName;
+
+        const list = document.getElementById('anim-scene-list');
+        list.innerHTML = '';
+        state.scenes.forEach((sc, idx) => {
+          const isActive = idx === state.activeSceneIdx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isActive
+            ? 'w-full text-left p-3 rounded-2xl bg-[#0F4C3A] text-white shadow-sm flex items-center justify-between gap-2 transition cursor-pointer'
+            : 'w-full text-left p-3 rounded-2xl bg-[#FAF8F4] hover:bg-pine-50 text-[#16201C] border border-[#E6E0D3] flex items-center justify-between gap-2 transition cursor-pointer';
+          btn.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">Scene ${sc.num}: ${escapeHtml(sc.text)}</div>
+              <div class="text-[11px] mt-0.5 ${isActive ? 'text-emerald-200' : 'text-[#5A6761]'}">
+                ${Number(sc.duration).toFixed(2)} dtk • ${sc.theme}${sc.ttsBuffer ? ' • 🎙️ TTS' : ''}
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${
+              isActive ? 'bg-amber-400 text-[#16201C]' : 'bg-white text-[#0F4C3A] border border-[#DDD6C7]'
+            }">${isActive ? 'Aktif' : 'Pilih'}</span>
+          `;
+          btn.addEventListener('click', () => selectScene(idx));
+          list.appendChild(btn);
+        });
+
+        const cur = state.scenes[state.activeSceneIdx] || state.scenes[0];
+        document.getElementById('canvas-scene-indicator').textContent = `Scene ${state.activeSceneIdx + 1} / ${state.scenes.length}`;
+        document.getElementById('edit-scene-badge').textContent = `Scene ${state.activeSceneIdx + 1}`;
+        document.getElementById('edit-scene-text').value = cur.text;
+        document.getElementById('edit-scene-duration').value = Number(cur.duration).toFixed(2);
+        document.getElementById('edit-scene-theme').value = cur.theme;
+        document.getElementById('edit-scene-keywords').value = (cur.keywords || []).join(', ');
+
+        const scrubber = document.getElementById('timeline-scrubber');
+        scrubber.max = cur.duration;
+        scrubber.value = clamp(state.currentTime, 0, cur.duration);
+        updateTimeDisplay();
+
+        document.getElementById('btn-play-pause').innerHTML = state.isPlaying ? '⏸ Jeda' : '▶ Putar Adegan';
+        document.getElementById('btn-toggle-sfx').textContent = state.sfxEnabled ? '🔊 SFX' : '🔇 SFX';
+
+        // Audio export info pill
+        const infoEl = document.getElementById('export-audio-info');
+        const hasVoiceAudio = state.hasEdgeTts || state.hasGeminiTts || Boolean(state.customAudioBuffer);
+        if (hasVoiceAudio) {
+          const voiceLabel = state.hasEdgeTts ? 'Suara Edge Neural TTS' : (state.hasGeminiTts ? 'Suara Gemini TTS' : 'Suara Rekaman/Upload');
+          infoEl.innerHTML = `<strong>✓ Audio Lengkap Siap Export:</strong> ${voiceLabel} + ${state.bgMusicEnabled ? 'Musik Pad + ' : ''}Suasana + SFX akan terekam ke file <code>.webm</code>.`;
+        } else {
+          infoEl.innerHTML = `<strong>♫ Audio Tersemat Otomatis:</strong> Musik Latar Harmoni + Suasana + SFX terekam ke <code>.webm</code>. <em>(Tips: Klik "Generate Suara Gratis (Edge TTS)" atau rekam/upload di Tab 3 agar suara narator masuk ke video!)</em>`;
+        }
+      }
+
+      function selectScene(idx) {
+        state.activeSceneIdx = clamp(idx, 0, state.scenes.length - 1);
+        state.currentTime = 0;
+        state.lastTriggeredCueKey = '';
+        renderTab4();
+        drawStudioCanvas();
+      }
+
+      function updateTimeDisplay() {
+        const cur = state.scenes[state.activeSceneIdx] || state.scenes[0];
+        document.getElementById('time-display').textContent = `${state.currentTime.toFixed(2)}s / ${Number(cur.duration).toFixed(2)}s`;
+        document.getElementById('timeline-scrubber').value = clamp(state.currentTime, 0, cur.duration);
+      }
+
+      document.getElementById('btn-save-scene-edit').addEventListener('click', () => {
+        const sc = state.scenes[state.activeSceneIdx];
+        const newText = document.getElementById('edit-scene-text').value.trim();
+        const newDur = clamp(parseFloat(document.getElementById('edit-scene-duration').value) || sc.duration, 1.5, 20);
+        const newTheme = document.getElementById('edit-scene-theme').value;
+        const kws = document.getElementById('edit-scene-keywords').value.split(',').map(k => k.trim()).filter(Boolean);
+        if (!newText) { showToast('Teks tidak boleh kosong.', 'warning'); return; }
+        sc.text = newText;
+        sc.duration = Number(newDur.toFixed(2));
+        sc.theme = newTheme;
+        sc.keywords = kws;
+        sc.wordTimings = buildWordTimings(sc.text, sc.duration);
+        state.currentTime = 0;
+        updateTelemetry();
+        renderTab4();
+        drawStudioCanvas();
+        showToast(`Adegan ${sc.num} diperbarui!`, 'success');
+      });
+
+      // Mixer sliders
+      ['music', 'ambience', 'sfx'].forEach(ch => {
+        const slider = document.getElementById(`vol-${ch}`);
+        const valEl = document.getElementById(`vol-${ch}-val`);
+        slider.addEventListener('input', e => {
+          const val = parseFloat(e.target.value);
+          valEl.textContent = `${Math.round(val * 100)}%`;
+          if (ch === 'music') state.volMusic = val;
+          if (ch === 'ambience') state.volAmbience = val;
+          if (ch === 'sfx') state.volSfx = val;
+          AudioEngine.updateVolumes();
+        });
+      });
+
+      // Playback Controls
+      function startPlayback(withVoice = false, playAll = false) {
+        AudioEngine.ensureContext();
+        AudioEngine.startBackgroundAudio();
+        state.isPlaying = true;
+        state.playAllMode = playAll;
+        state.lastRafTime = performance.now();
+        document.getElementById('btn-play-pause').innerHTML = '⏸ Jeda';
+
+        if (withVoice) {
+          const cur = state.scenes[state.activeSceneIdx];
+          if (cur.ttsBuffer) {
+            AudioEngine.playVoiceBuffer(cur.ttsBuffer, 0);
+          } else if (state.customAudioBuffer && state.activeSceneIdx === 0) {
+            AudioEngine.playVoiceBuffer(state.customAudioBuffer, 0);
+          } else {
+            const v = VOICES.find(x => x.id === state.selectedVoiceId) || VOICES[0];
+            speakBrowserText(cur.text, v);
+          }
+        }
+      }
+
+      function pausePlayback() {
+        state.isPlaying = false;
+        state.playAllMode = false;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        AudioEngine.stopAllBackground();
+        document.getElementById('btn-play-pause').innerHTML = '▶ Putar Adegan';
+      }
+
+      document.getElementById('btn-play-pause').addEventListener('click', () => {
+        if (state.isPlaying) pausePlayback();
+        else startPlayback(false, false);
+      });
+
+      document.getElementById('btn-prev-scene').addEventListener('click', () => {
+        selectScene(state.activeSceneIdx - 1);
+      });
+      document.getElementById('btn-next-scene').addEventListener('click', () => {
+        selectScene(state.activeSceneIdx + 1);
+      });
+
+      document.getElementById('btn-toggle-sfx').addEventListener('click', () => {
+        state.sfxEnabled = !state.sfxEnabled;
+        AudioEngine.updateVolumes();
+        document.getElementById('btn-toggle-sfx').textContent = state.sfxEnabled ? '🔊 SFX' : '🔇 SFX';
+      });
+
+      document.getElementById('chk-auto-next').addEventListener('change', e => {
+        state.autoNext = e.target.checked;
+      });
+
+      document.getElementById('timeline-scrubber').addEventListener('input', e => {
+        state.currentTime = parseFloat(e.target.value) || 0;
+        updateTimeDisplay();
+        drawStudioCanvas();
+      });
+
+      document.getElementById('btn-play-with-voice').addEventListener('click', () => {
+        state.currentTime = 0;
+        state.lastTriggeredCueKey = '';
+        startPlayback(true, false);
+      });
+
+      document.getElementById('btn-preview-all').addEventListener('click', () => {
+        state.activeSceneIdx = 0;
+        state.currentTime = 0;
+        state.lastTriggeredCueKey = '';
+        renderTab4();
+        startPlayback(true, true);
+      });
+
+      function checkAudioCues(sceneIdx, t) {
+        if (!state.sfxEnabled || !state.isPlaying) return;
+        const sc = state.scenes[sceneIdx];
+        if (t < 0.09 && state.lastTriggeredCueKey !== `curtain-${sceneIdx}`) {
+          state.lastTriggeredCueKey = `curtain-${sceneIdx}`;
+          AudioEngine.playCurtainWhoosh();
+          return;
+        }
+        if (sc.motif === 'crescents') {
+          for (let i = 0; i < 6; i++) {
+            const impact = 0.55 + i * 0.35;
+            if (Math.abs(t - impact) < 0.04 && state.lastTriggeredCueKey !== `hit-${sceneIdx}-${i}`) {
+              state.lastTriggeredCueKey = `hit-${sceneIdx}-${i}`;
+              AudioEngine.playBounceThud(0.9 + (i % 3) * 0.14);
+            }
+          }
+        } else if (sc.motif === 'camera') {
+          const tick = Math.floor(t / 1.2);
+          if (tick >= 1 && state.lastTriggeredCueKey !== `cam-${sceneIdx}-${tick}`) {
+            state.lastTriggeredCueKey = `cam-${sceneIdx}-${tick}`;
+            AudioEngine.playCameraClick();
+          }
+        } else {
+          const chime = Math.floor(t / 1.5);
+          if (chime >= 1 && state.lastTriggeredCueKey !== `chm-${sceneIdx}-${chime}`) {
+            state.lastTriggeredCueKey = `chm-${sceneIdx}-${chime}`;
+            AudioEngine.playChime(440 + ((sceneIdx + chime) % 4) * 66);
+          }
+        }
+      }
+
+      function animationLoop(now) {
+        if (state.isPlaying && !state.isExporting) {
+          const dt = Math.min(0.1, (now - state.lastRafTime) / 1000);
+          state.lastRafTime = now;
+          const cur = state.scenes[state.activeSceneIdx];
+          state.currentTime += dt;
+          checkAudioCues(state.activeSceneIdx, state.currentTime);
+
+          if (state.currentTime >= cur.duration) {
+            const shouldAdvance = state.playAllMode || state.autoNext;
+            if (shouldAdvance && state.activeSceneIdx < state.scenes.length - 1) {
+              state.activeSceneIdx += 1;
+              state.currentTime = 0;
+              state.lastTriggeredCueKey = '';
+              renderTab4();
+              if (state.playAllMode) {
+                const nextSc = state.scenes[state.activeSceneIdx];
+                if (nextSc.ttsBuffer) {
+                  AudioEngine.playVoiceBuffer(nextSc.ttsBuffer, 0);
+                } else if (!state.customAudioBuffer) {
+                  const v = VOICES.find(x => x.id === state.selectedVoiceId) || VOICES[0];
+                  speakBrowserText(nextSc.text, v);
+                }
+              }
+            } else {
+              state.currentTime = cur.duration;
+              updateTimeDisplay();
+              drawStudioCanvas();
+              pausePlayback();
+            }
+          } else {
+            updateTimeDisplay();
+            drawStudioCanvas();
+          }
+        }
+        requestAnimationFrame(animationLoop);
+      }
+      requestAnimationFrame(animationLoop);
+
+      // =========================================================================
+      // 12. WEBM VIDEO EXPORT (WITH REAL AUDIO STREAM MIXED!)
+      // =========================================================================
+      document.getElementById('btn-export-webm').addEventListener('click', async () => {
+        if (state.isExporting) return;
+        const canvas = document.getElementById('studio-canvas');
+        if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+          showToast('Browser tidak mendukung MediaRecorder / captureStream.', 'error');
+          return;
+        }
+
+        pausePlayback();
+        state.isExporting = true;
+        const btn = document.getElementById('btn-export-webm');
+        const progWrap = document.getElementById('export-progress-wrap');
+        const progBar = document.getElementById('export-progress-bar');
+        const statusEl = document.getElementById('export-status-text');
+
+        btn.disabled = true;
+        btn.classList.add('opacity-60');
+        progWrap.classList.remove('hidden');
+
+        try {
+          AudioEngine.ensureContext();
+          // Start music pad + ambience into exportDest so video ALWAYS has audible audio!
+          AudioEngine.startBackgroundAudio();
+
+          // If user uploaded/recorded custom audio, start playing it through Web Audio into exportDest
+          if (state.customAudioBuffer && !state.hasGeminiTts && !state.hasEdgeTts) {
+            AudioEngine.playVoiceBuffer(state.customAudioBuffer, 0);
+          }
+
+          const videoStream = canvas.captureStream(30);
+          const audioTracks = AudioEngine.exportDest ? AudioEngine.exportDest.stream.getAudioTracks() : [];
+          const combinedStream = audioTracks.length > 0
+            ? new MediaStream([...videoStream.getVideoTracks(), ...audioTracks])
+            : videoStream;
+
+          const mimeCandidates = [
+            'video/webm;codecs=vp9,opus',
+            'video/webm;codecs=vp8,opus',
+            'video/webm;codecs=vp9',
+            'video/webm;codecs=vp8',
+            'video/webm'
+          ];
+          const mimeType = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+          const recorder = mimeType
+            ? new MediaRecorder(combinedStream, { mimeType, videoBitsPerSecond: 3600000, audioBitsPerSecond: 128000 })
+            : new MediaRecorder(combinedStream);
+
+          const chunks = [];
+          recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+          const stopPromise = new Promise(resolve => { recorder.onstop = resolve; });
+
+          recorder.start(100);
+          showToast(`Merekam ${state.scenes.length} adegan beserta audio...`, 'info');
+
+          const totalAll = state.scenes.reduce((a, s) => a + Number(s.duration), 0);
+          let elapsedAll = 0;
+
+          for (let sIdx = 0; sIdx < state.scenes.length; sIdx++) {
+            state.activeSceneIdx = sIdx;
+            state.lastTriggeredCueKey = '';
+            const sc = state.scenes[sIdx];
+            if (sc.ttsBuffer) {
+              AudioEngine.playVoiceBuffer(sc.ttsBuffer, 0);
+            }
+            const fps = 30;
+            const frames = Math.ceil(sc.duration * fps);
+            const sceneStartPerf = performance.now();
+
+            for (let f = 0; f <= frames; f++) {
+              const t = Math.min(sc.duration, f / fps);
+              state.currentTime = t;
+              state.isPlaying = true;
+              checkAudioCues(sIdx, t);
+              drawStudioCanvas();
+
+              const pct = Math.min(100, Math.round(((elapsedAll + t) / totalAll) * 100));
+              progBar.style.width = `${pct}%`;
+              statusEl.textContent = `Merender Adegan ${sIdx + 1}/${state.scenes.length} • ${pct}%`;
+
+              const targetElapsedMs = ((f + 1) / fps) * 1000;
+              const waitMs = Math.max(4, targetElapsedMs - (performance.now() - sceneStartPerf));
+              await new Promise(r => setTimeout(r, waitMs));
+            }
+            elapsedAll += sc.duration;
+          }
+
+          state.isPlaying = false;
+          AudioEngine.stopAllBackground();
+          recorder.stop();
+          await stopPromise;
+
+          const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `lentera-dakwah-${state.durationLabel.replace(/\s+/g, '')}-${Date.now()}.webm`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+          showToast('Video .webm lengkap dengan audio berhasil diunduh!', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast(`Gagal merender video: ${err.message}`, 'error');
+        } finally {
+          state.isExporting = false;
+          state.isPlaying = false;
+          AudioEngine.stopAllBackground();
+          state.activeSceneIdx = 0;
+          state.currentTime = 0;
+          renderTab4();
+          drawStudioCanvas();
+          btn.disabled = false;
+          btn.classList.remove('opacity-60');
+          progWrap.classList.add('hidden');
+        }
+      });
+
+      // =========================================================================
+      // 13. HTML5 CANVAS 2D MULTI-STYLE ENGINE (720×1280, ALL 5 STYLES, 8 MOTIFS)
+      // =========================================================================
+      const canvasEl = document.getElementById('studio-canvas');
+      const ctx = canvasEl.getContext('2d');
+      const W = 720, H = 1280;
+
+      function createFeltGrainCanvas(base, dark, light, seed) {
+        const off = document.createElement('canvas');
+        off.width = 240; off.height = 240;
+        const octx = off.getContext('2d');
+        octx.fillStyle = base;
+        octx.fillRect(0, 0, 240, 240);
+        for (let i = 0; i < 1400; i++) {
+          const x = rand(i * 3 + seed) * 240;
+          const y = rand(i * 3 + 1 + seed) * 240;
+          const a = rand(i * 3 + 2 + seed) * Math.PI * 2;
+          const l = 3 + rand(i * 5 + seed) * 6;
+          octx.strokeStyle = i % 2 === 0 ? dark : light;
+          octx.lineWidth = 1.1;
+          octx.beginPath();
+          octx.moveTo(x, y);
+          octx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l);
+          octx.stroke();
+        }
+        return off;
+      }
+
+      const patFeltLight = ctx.createPattern(createFeltGrainCanvas('#EFE3CC', 'rgba(130,102,72,0.13)', 'rgba(255,252,244,0.24)', 101), 'repeat');
+      const patFeltDark = ctx.createPattern(createFeltGrainCanvas('#1B2638', 'rgba(8,12,22,0.30)', 'rgba(130,155,195,0.12)', 509), 'repeat');
+      const patWood = ctx.createPattern(createFeltGrainCanvas('#8D6443', 'rgba(65,42,24,0.22)', 'rgba(225,185,145,0.12)', 887), 'repeat');
+
+      function drawStitched(c, fn, color = '#EFE3CC', dash = [8, 6], lw = 2.5) {
+        c.save();
+        c.strokeStyle = color;
+        c.lineWidth = lw;
+        c.lineCap = 'round';
+        c.setLineDash(dash);
+        c.beginPath();
+        fn(c);
+        c.stroke();
+        c.restore();
+      }
+
+      function drawCrescent(c, cx, cy, r, rot, fill, stitch, showStitch = true) {
+        c.save();
+        c.translate(cx, cy);
+        c.rotate(rot);
+        c.fillStyle = 'rgba(0,0,0,0.22)';
+        c.beginPath();
+        c.arc(4, 8, r, -Math.PI * 0.65, Math.PI * 0.65, false);
+        c.arc(4 + r * 0.42, 8, r * 0.78, Math.PI * 0.56, -Math.PI * 0.56, true);
+        c.closePath();
+        c.fill();
+
+        c.fillStyle = fill;
+        c.beginPath();
+        c.arc(0, 0, r, -Math.PI * 0.65, Math.PI * 0.65, false);
+        c.arc(r * 0.42, 0, r * 0.78, Math.PI * 0.56, -Math.PI * 0.56, true);
+        c.closePath();
+        c.fill();
+
+        if (showStitch) {
+          c.strokeStyle = stitch;
+          c.lineWidth = 2.3;
+          c.setLineDash([7, 6]);
+          c.beginPath();
+          c.arc(0, 0, r * 0.86, -Math.PI * 0.58, Math.PI * 0.58, false);
+          c.stroke();
+        }
+        c.restore();
+      }
+
+      function drawStyleBackground(c, styleId, theme, t) {
+        const isNight = theme === 'night';
+        const isDusk = theme === 'dusk';
+
+        if (styleId === 'blueprint') {
+          c.fillStyle = isNight ? '#0B1D36' : '#10315E';
+          c.fillRect(0, 0, W, H);
+          c.strokeStyle = 'rgba(147, 197, 253, 0.14)';
+          c.lineWidth = 1;
+          for (let x = 0; x < W; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+          for (let y = 0; y < H; y += 40) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+          c.strokeStyle = 'rgba(147, 197, 253, 0.35)';
+          c.lineWidth = 2;
+          c.strokeRect(28, 28, W - 56, H - 56);
+          return { primary: '#93C5FD', accent: '#FBBF24', ink: '#FFFFFF', surface: '#1E3A8A', stitch: false };
+        }
+
+        if (styleId === 'senja') {
+          const g = c.createLinearGradient(0, 0, 0, H);
+          if (isNight) {
+            g.addColorStop(0, '#0F172A'); g.addColorStop(0.6, '#312E81'); g.addColorStop(1, '#1E1B4B');
+          } else {
+            g.addColorStop(0, '#4C1D95'); g.addColorStop(0.45, '#C2410C'); g.addColorStop(1, '#FDBA74');
+          }
+          c.fillStyle = g;
+          c.fillRect(0, 0, W, H);
+          // Stars / fireflies
+          for (let i = 0; i < 18; i++) {
+            const x = rand(i * 5 + 1) * W;
+            const y = rand(i * 5 + 2) * 700;
+            const a = 0.25 + 0.45 * Math.sin(t * 2 + i);
+            c.fillStyle = `rgba(254, 243, 199, ${a})`;
+            c.beginPath(); c.arc(x, y, 2 + rand(i + 9) * 3, 0, Math.PI * 2); c.fill();
+          }
+          // Horizon silhouette
+          c.fillStyle = '#0F172A';
+          c.fillRect(0, 860, W, H - 860);
+          return { primary: '#F59E0B', accent: '#FDE68A', ink: '#FFFBEB', surface: '#1E1B4B', stitch: false };
+        }
+
+        if (styleId === 'flat') {
+          c.fillStyle = isNight ? '#16201C' : (isDusk ? '#FEF3C7' : '#F6F3EC');
+          c.fillRect(0, 0, W, H);
+          c.fillStyle = isNight ? '#0F4C3A' : '#E5F2ED';
+          c.beginPath(); c.arc(W * 0.85, 180, 220, 0, Math.PI * 2); c.fill();
+          c.fillStyle = isNight ? '#14614A' : '#0F4C3A';
+          c.fillRect(0, 860, W, H - 860);
+          return { primary: '#0F4C3A', accent: '#D97706', ink: isNight ? '#F6F3EC' : '#16201C', surface: '#14614A', stitch: false };
+        }
+
+        if (styleId === 'paper') {
+          c.fillStyle = isNight ? '#27272A' : '#FFF7EA';
+          c.fillRect(0, 0, W, H);
+          // Washi tape corner & paper layers
+          c.save();
+          c.fillStyle = isNight ? '#3F3F46' : '#FDE68A';
+          c.translate(90, 95); c.rotate(-0.22);
+          c.fillRect(-60, -16, 120, 32);
+          c.restore();
+          c.fillStyle = isNight ? '#18181B' : '#E7D8C1';
+          c.fillRect(0, 845, W, H - 845);
+          return { primary: '#D97706', accent: '#0F4C3A', ink: isNight ? '#FFF7EA' : '#451A03', surface: '#78350F', stitch: false };
+        }
+
+        // Default: Felt Meja Hangat
+        c.fillStyle = isNight ? patFeltDark : patFeltLight;
+        c.fillRect(0, 0, W, H);
+        if (!isNight) {
+          c.fillStyle = patWood;
+          c.fillRect(0, 845, W, H - 845);
+          c.fillStyle = '#6B7F4E';
+          c.fillRect(0, 845, W, 22);
+          drawStitched(c, g => { g.moveTo(16, 856); g.lineTo(W - 16, 856); }, '#EFE3CC', [12, 8], 3);
+        } else {
+          c.fillStyle = '#141B29';
+          c.fillRect(0, 855, W, H - 855);
+          c.fillStyle = '#C4673A';
+          c.fillRect(0, 855, W, 14);
+        }
+        return { primary: '#C4673A', accent: '#6B7F4E', ink: '#EFE3CC', surface: '#22324A', stitch: true };
+      }
+
+      function drawMotif(c, motif, pal, t, sceneNum) {
+        // Warm lamp & bokeh
+        const lamp = c.createRadialGradient(80, 170, 20, 180, 320, 720);
+        lamp.addColorStop(0, 'rgba(255, 215, 140, 0.35)');
+        lamp.addColorStop(1, 'rgba(255, 215, 140, 0)');
+        c.fillStyle = lamp;
+        c.fillRect(0, 0, W, H);
+
+        // Top badge
+        c.save();
+        c.fillStyle = pal.surface;
+        c.beginPath(); c.roundRect(195, 105, 330, 56, 18); c.fill();
+        if (pal.stitch) drawStitched(c, g => g.roundRect(203, 113, 314, 40, 12), '#EFE3CC', [7, 5], 2);
+        c.fillStyle = '#FFFDF8';
+        c.font = '700 21px Plus Jakarta Sans, sans-serif';
+        c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText(`ADEGAN ${sceneNum} • ${state.topic.toUpperCase().slice(0, 14)}`, W / 2, 134);
+        c.restore();
+
+        if (motif === 'crescents') {
+          const slots = [
+            { x: 160, y: 805, r: 44, rot: -0.3 }, { x: 290, y: 810, r: 42, rot: 0.2 },
+            { x: 420, y: 802, r: 45, rot: -0.2 }, { x: 550, y: 810, r: 42, rot: 0.28 },
+            { x: 245, y: 720, r: 44, rot: 0.15 }, { x: 365, y: 710, r: 48, rot: -0.25 },
+            { x: 485, y: 720, r: 44, rot: 0.2 }, { x: 360, y: 620, r: 54, rot: -0.22 }
+          ];
+          slots.forEach((sl, idx) => {
+            const p = clamp((t - (0.15 + idx * 0.22)) / 0.65, 0, 1);
+            if (p <= 0) return;
+            const cy = (-110) + (sl.y + 110) * easeOutBounce(p);
+            drawCrescent(c, sl.x, cy, sl.r, sl.rot, idx % 2 === 0 ? pal.primary : pal.accent, '#EFE3CC', pal.stitch);
+          });
+        } else if (motif === 'camera') {
+          c.save();
+          c.translate(W / 2, 535 + Math.sin(t * 2) * 10);
+          c.rotate(Math.sin(t * 1.2) * 0.04);
+          c.fillStyle = pal.surface;
+          c.beginPath(); c.roundRect(-210, -140, 420, 280, 40); c.fill();
+          if (pal.stitch) drawStitched(c, g => g.roundRect(-194, -124, 388, 248, 30), '#EFE3CC', [9, 7], 2.5);
+          c.save();
+          c.rotate(t * 0.7);
+          c.fillStyle = '#EFE3CC';
+          c.beginPath(); c.arc(0, 0, 102, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#182436';
+          c.beginPath(); c.arc(0, 0, 72, 0, Math.PI * 2); c.fill();
+          c.fillStyle = pal.primary;
+          for (let k = 0; k < 8; k++) {
+            c.save(); c.rotate((k / 8) * Math.PI * 2);
+            c.fillRect(-4, -96, 8, 16); c.restore();
+          }
+          c.restore();
+          c.restore();
+        } else if (motif === 'focus') {
+          const sweep = 0.5 + 0.5 * Math.sin(t * 2 - Math.PI / 2);
+          const fx = 165 + sweep * 390;
+          [
+            { x: 165, draw: g => { g.fillStyle = pal.accent; g.beginPath(); g.roundRect(-48, -75, 96, 150, 22); g.fill(); } },
+            { x: 360, draw: g => drawCrescent(g, 0, 0, 76, -0.25, pal.primary, '#EFE3CC', pal.stitch) },
+            { x: 555, draw: g => { g.fillStyle = pal.surface; g.beginPath(); g.roundRect(-52, -74, 104, 148, 14); g.fill(); } }
+          ].forEach(p => {
+            const blur = clamp((Math.abs(fx - p.x) - 55) / 180, 0, 1);
+            if (blur <= 0.15) {
+              c.save(); c.translate(p.x, 615); p.draw(c); c.restore();
+            } else {
+              for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * Math.PI * 2;
+                c.save(); c.globalAlpha = 0.2;
+                c.translate(p.x + Math.cos(a) * blur * 13, 615 + Math.sin(a) * blur * 13);
+                p.draw(c); c.restore();
+              }
+            }
+          });
+          c.save();
+          c.strokeStyle = pal.primary; c.lineWidth = 6;
+          c.beginPath(); c.arc(fx, 615, 128, 0, Math.PI * 2); c.stroke();
+          c.restore();
+        } else if (motif === 'lantern') {
+          c.save();
+          c.translate(W / 2, 460 + Math.sin(t * 1.8) * 8);
+          c.rotate(Math.sin(t * 1.5) * 0.05);
+          c.strokeStyle = pal.accent; c.lineWidth = 6;
+          c.beginPath(); c.moveTo(0, -260); c.lineTo(0, -110); c.stroke();
+          c.fillStyle = pal.surface;
+          c.beginPath(); c.roundRect(-85, -110, 170, 230, 32); c.fill();
+          c.fillStyle = '#FDE68A';
+          c.beginPath(); c.roundRect(-45, -60, 90, 130, 18); c.fill();
+          const glow = c.createRadialGradient(0, 5, 10, 0, 5, 220);
+          glow.addColorStop(0, 'rgba(253, 224, 71, 0.45)'); glow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+          c.fillStyle = glow; c.beginPath(); c.arc(0, 5, 220, 0, Math.PI * 2); c.fill();
+          c.restore();
+        } else if (motif === 'book') {
+          const openAmt = clamp(t / 1.1, 0.15, 1);
+          c.save();
+          c.translate(W / 2, 560);
+          c.fillStyle = pal.surface;
+          c.beginPath(); c.roundRect(-210 * openAmt, -135, 420 * openAmt, 270, 22); c.fill();
+          c.fillStyle = '#FFFDF8';
+          c.beginPath(); c.roundRect(-190 * openAmt, -115, 182 * openAmt, 230, 12); c.fill();
+          c.beginPath(); c.roundRect(8 * openAmt, -115, 182 * openAmt, 230, 12); c.fill();
+          c.strokeStyle = pal.primary; c.lineWidth = 5;
+          for (let l = 0; l < 5; l++) {
+            const ly = -70 + l * 36;
+            c.beginPath(); c.moveTo(-150 * openAmt, ly); c.lineTo(-30 * openAmt, ly); c.stroke();
+            c.beginPath(); c.moveTo(30 * openAmt, ly); c.lineTo(150 * openAmt, ly); c.stroke();
+          }
+          c.restore();
+        } else if (motif === 'tasbih') {
+          c.save();
+          c.translate(W / 2, 540);
+          const beads = 14;
+          for (let i = 0; i < beads; i++) {
+            const ang = (i / beads) * Math.PI * 2 + t * 0.35;
+            const bx = Math.cos(ang) * 145;
+            const by = Math.sin(ang) * 145;
+            c.fillStyle = i % 3 === 0 ? pal.primary : pal.accent;
+            c.beginPath(); c.arc(bx, by, 24, 0, Math.PI * 2); c.fill();
+            c.fillStyle = 'rgba(255,255,255,0.28)';
+            c.beginPath(); c.arc(bx - 7, by - 7, 7, 0, Math.PI * 2); c.fill();
+          }
+          c.restore();
+        } else if (motif === 'clock') {
+          c.save();
+          c.translate(W / 2, 540);
+          c.fillStyle = pal.surface;
+          c.beginPath(); c.arc(0, 0, 165, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#FFFDF8';
+          c.beginPath(); c.arc(0, 0, 138, 0, Math.PI * 2); c.fill();
+          c.save(); c.rotate(t * 1.4);
+          c.strokeStyle = pal.primary; c.lineWidth = 9; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(0, 10); c.lineTo(0, -100); c.stroke();
+          c.restore();
+          c.save(); c.rotate(t * 0.25);
+          c.strokeStyle = pal.surface; c.lineWidth = 11; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(0, 10); c.lineTo(75, 0); c.stroke();
+          c.restore();
+          c.restore();
+        } else {
+          // 'tea' warm cup & rising steam
+          c.save();
+          c.translate(W / 2, 650);
+          c.fillStyle = pal.accent;
+          c.beginPath(); c.roundRect(-110, -70, 220, 145, [18, 18, 70, 70]); c.fill();
+          c.strokeStyle = pal.accent; c.lineWidth = 18;
+          c.beginPath(); c.arc(118, -5, 42, -Math.PI / 2, Math.PI / 2); c.stroke();
+          for (let s = 0; s < 3; s++) {
+            const sx = -45 + s * 45 + Math.sin(t * 2 + s) * 14;
+            const sy = -110 - ((t * 45 + s * 35) % 110);
+            c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 6; c.lineCap = 'round';
+            c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + 8, sy - 35); c.stroke();
+          }
+          c.restore();
+        }
+      }
+
+      function drawSubtitles(c, scene, t, highlightHex) {
+        const timings = scene.wordTimings || [];
+        const visible = timings.filter(w => t >= w.at).map(w => w.word);
+        if (visible.length === 0) return;
+
+        const kws = (scene.keywords || []).map(k => k.toLowerCase());
+        const isKw = (word) => {
+          const clean = word.toLowerCase().replace(/[.,!?"'():;]/g, '');
+          return clean && kws.some(k => k.includes(clean) || clean.includes(k));
+        };
+
+        c.save();
+        c.font = '800 35px Plus Jakarta Sans, sans-serif';
+        c.textBaseline = 'middle';
+        const maxW = W - 96;
+        const lines = [];
+        let cur = [];
+        visible.forEach(w => {
+          if (c.measureText([...cur, w].join(' ')).width > maxW && cur.length > 0) {
+            lines.push(cur); cur = [w];
+          } else cur.push(w);
+        });
+        if (cur.length > 0) lines.push(cur);
+
+        const disp = lines.slice(-2);
+        const lh = 48;
+        const baseY = 1090 - ((disp.length - 1) * lh) / 2;
+
+        disp.forEach((arr, li) => {
+          const y = baseY + li * lh;
+          const totalW = arr.reduce((a, w, i) => a + c.measureText(w + (i < arr.length - 1 ? ' ' : '')).width, 0);
+          let x = (W - totalW) / 2;
+          arr.forEach((w, wi) => {
+            const txt = w + (wi < arr.length - 1 ? ' ' : '');
+            const ww = c.measureText(txt).width;
+            c.textAlign = 'left'; c.lineJoin = 'round';
+            c.lineWidth = 10; c.strokeStyle = '#111827';
+            c.strokeText(txt, x, y);
+            c.fillStyle = isKw(w) ? highlightHex : '#FFFDF8';
+            c.fillText(txt, x, y);
+            x += ww;
+          });
+        });
+        c.restore();
+      }
+
+      function drawStudioCanvas() {
+        const sc = state.scenes[state.activeSceneIdx] || state.scenes[0];
+        const styleDef = STYLE_DEFINITIONS[state.style] || STYLE_DEFINITIONS['Felt Meja Hangat (Stop-motion Kain Felt)'];
+        const rawT = clamp(state.currentTime, 0, sc.duration);
+        const stepT = styleDef.id === 'felt' ? Math.floor(rawT * 9) / 9 : rawT;
+
+        ctx.clearRect(0, 0, W, H);
+        const pal = drawStyleBackground(ctx, styleDef.id, sc.theme, stepT);
+        drawMotif(ctx, sc.motif, pal, stepT, sc.num);
+        drawSubtitles(ctx, sc, rawT, '#F59E0B');
+
+        // Vignette & 0.35s Curtain Transition
+        const vig = ctx.createRadialGradient(W / 2, H / 2, W * 0.36, W / 2, H / 2, H * 0.66);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(12,18,16,0.42)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, W, H);
+
+        const trans = 0.35;
+        let cp = 0;
+        if (stepT < trans) cp = 1 - easeInOutCubic(clamp(stepT / trans, 0, 1));
+        else if (stepT > sc.duration - trans) cp = easeInOutCubic(clamp((stepT - (sc.duration - trans)) / trans, 0, 1));
+
+        if (cp > 0.005) {
+          const hw = (W / 2 + 20) * cp;
+          ctx.fillStyle = pal.primary; ctx.fillRect(0, 0, hw, H);
+          ctx.fillStyle = pal.surface; ctx.fillRect(W - hw, 0, hw, H);
+        }
+      }
+
+      // =========================================================================
+      // 14. INIT
+      // =========================================================================
+      try {
+        const k = localStorage.getItem('lentera_gemini_key');
+        if (k) {
+          state.geminiApiKey = k;
+          state.rememberGeminiKey = true;
+          document.getElementById('input-gemini-key').value = k;
+          document.getElementById('chk-remember-key').checked = true;
+        }
+      } catch (err) {}
+
+      renderAiEngineControls();
+      renderModeCards();
+      renderDurationButtons();
+      updateTelemetry();
+      renderTab2();
+      renderTab3();
+      renderTab4();
+      switchTab('ide');
+      drawStudioCanvas();
+    })();
+  </script>
+</body>
+</html>
