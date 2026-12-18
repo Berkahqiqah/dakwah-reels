@@ -1,16 +1,18 @@
 import asyncio
 import base64
+import io
 import json
 import os
 import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import edge_tts
+from gtts import gTTS
 
 PORT = 8095
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
-async def synthesize_with_retry(text: str, voice: str, rate: str, pitch: str, max_attempts: int = 3):
+async def synthesize_edge_with_retry(text: str, voice: str, rate: str, pitch: str, max_attempts: int = 2):
     last_err = None
     for attempt in range(max_attempts):
         try:
@@ -21,15 +23,14 @@ async def synthesize_with_retry(text: str, voice: str, rate: str, pitch: str, ma
                 ctype = chunk.get("type")
                 if ctype == "audio":
                     chunks.append(chunk["data"])
-                elif ctype in ("SentenceBoundary", "WordBoundary"):
-                    if ctype == "SentenceBoundary":
-                        start_s = chunk.get("offset", 0) / 10_000_000.0
-                        dur_s = chunk.get("duration", 0) / 10_000_000.0
-                        boundaries.append({
-                            "start": round(start_s, 3),
-                            "end": round(start_s + dur_s, 3),
-                            "text": chunk.get("text", "")
-                        })
+                elif ctype == "SentenceBoundary":
+                    start_s = chunk.get("offset", 0) / 10_000_000.0
+                    dur_s = chunk.get("duration", 0) / 10_000_000.0
+                    boundaries.append({
+                        "start": round(start_s, 3),
+                        "end": round(start_s + dur_s, 3),
+                        "text": chunk.get("text", "")
+                    })
             audio_bytes = b"".join(chunks)
             if not audio_bytes:
                 raise RuntimeError("Audio MP3 kosong dari Edge TTS.")
@@ -37,15 +38,24 @@ async def synthesize_with_retry(text: str, voice: str, rate: str, pitch: str, ma
         except Exception as exc:
             last_err = exc
             if attempt < max_attempts - 1:
-                await asyncio.sleep(0.6 * (attempt + 1))
+                await asyncio.sleep(0.5)
     raise last_err
+
+
+def synthesize_gtts_mp3(text: str, lang: str = "id") -> bytes:
+    buf = io.BytesIO()
+    tts = gTTS(text=text, lang=lang, slow=False)
+    tts.write_to_fp(buf)
+    data = buf.getvalue()
+    if not data:
+        raise RuntimeError("Audio MP3 kosong dari gTTS.")
+    return data
 
 
 def normalize_scene_sentence(text: str) -> str:
     clean = re.sub(r"\s+", " ", (text or "").strip())
     if not clean:
         return "Lanjut."
-    # Keep internal pauses as commas so Edge TTS emits one SentenceBoundary per scene
     body = re.sub(r"[.!?]+(?=\s+\S)", ",", clean)
     body = re.sub(r"[.!?]+$", "", body).strip()
     return f"{body}."
@@ -67,7 +77,7 @@ class StudioHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/api/health":
-            payload = json.dumps({"ok": True, "edge_tts": True}).encode("utf-8")
+            payload = json.dumps({"ok": True, "edge_tts": True, "gtts_fallback": True}).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(payload)))
@@ -96,14 +106,30 @@ class StudioHandler(SimpleHTTPRequestHandler):
                     raise ValueError("Daftar teks adegan kosong.")
                 sentences = [normalize_scene_sentence(t) for t in texts]
                 joined = " ".join(sentences)
-                mp3_bytes, boundaries = asyncio.run(
-                    synthesize_with_retry(joined, voice, rate, pitch)
-                )
-                payload = json.dumps({
-                    "audio_base64": base64.b64encode(mp3_bytes).decode("ascii"),
-                    "boundaries": boundaries,
-                    "sentence_count": len(sentences)
-                }).encode("utf-8")
+
+                try:
+                    mp3_bytes, boundaries = asyncio.run(
+                        synthesize_edge_with_retry(joined, voice, rate, pitch)
+                    )
+                    payload_dict = {
+                        "engine": "edge",
+                        "audio_base64": base64.b64encode(mp3_bytes).decode("ascii"),
+                        "boundaries": boundaries,
+                        "sentence_count": len(sentences)
+                    }
+                except Exception:
+                    # Automatic fallback to gTTS per scene so local audio generation always succeeds
+                    segments = [
+                        base64.b64encode(synthesize_gtts_mp3(s, "id")).decode("ascii")
+                        for s in sentences
+                    ]
+                    payload_dict = {
+                        "engine": "gtts",
+                        "segments_base64": segments,
+                        "sentence_count": len(sentences)
+                    }
+
+                payload = json.dumps(payload_dict).encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 self.send_header("Content-Length", str(len(payload)))
@@ -115,7 +141,11 @@ class StudioHandler(SimpleHTTPRequestHandler):
             if not text:
                 raise ValueError("Teks narasi kosong.")
 
-            mp3_bytes, _ = asyncio.run(synthesize_with_retry(text, voice, rate, pitch))
+            try:
+                mp3_bytes, _ = asyncio.run(synthesize_edge_with_retry(text, voice, rate, pitch))
+            except Exception:
+                mp3_bytes = synthesize_gtts_mp3(text, "id")
+
             self.send_response(200)
             self.send_header("Content-Type", "audio/mpeg")
             self.send_header("Content-Length", str(len(mp3_bytes)))
@@ -134,6 +164,6 @@ class StudioHandler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), StudioHandler)
-    print(f"Lentera Motion Studio running at http://localhost:{PORT}/ (Edge TTS batch enabled)")
+    server = ThreadingHTTPServer(("", PORT), StudioHandler)
+    print(f"Lentera Motion Studio running at http://localhost:{PORT}/ (Edge TTS + gTTS fallback)")
     server.serve_forever()

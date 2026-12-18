@@ -2012,23 +2012,29 @@
         };
       }
 
+      let resolvedLocalApiBase = '';
+
       async function checkEdgeServerHealth() {
         const isLocalHost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+        state.edgeServerReady = false;
         if (isLocalHost) {
-          try {
-            const res = await fetch('/api/health');
-            const ct = res.headers.get('content-type') || '';
-            if (res.ok && ct.includes('application/json')) {
-              const data = await res.json();
-              state.edgeServerReady = Boolean(data && data.edge_tts);
-            } else {
-              state.edgeServerReady = false;
-            }
-          } catch (err) {
-            state.edgeServerReady = false;
+          const candidates = window.location.protocol === 'file:'
+            ? ['http://127.0.0.1:8095', 'http://localhost:8095']
+            : ['', 'http://127.0.0.1:8095', 'http://localhost:8095'];
+          for (const base of candidates) {
+            try {
+              const res = await fetch(`${base}/api/health`);
+              const ct = res.headers.get('content-type') || '';
+              if (res.ok && ct.includes('application/json')) {
+                const data = await res.json();
+                if (data && data.edge_tts) {
+                  resolvedLocalApiBase = base;
+                  state.edgeServerReady = true;
+                  break;
+                }
+              }
+            } catch (err) { /* try next candidate */ }
           }
-        } else {
-          state.edgeServerReady = false;
         }
         const badge = document.getElementById('edge-tts-status');
         if (badge) {
@@ -2042,9 +2048,16 @@
         }
       }
 
+      function base64ToUint8Array(b64) {
+        const binStr = atob(b64);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        return bytes;
+      }
+
       async function fetchEdgeTtsAudioBuffer(text, profile) {
         const params = getEdgeParamsForProfile(profile);
-        const res = await fetch('/api/tts', {
+        const res = await fetch(`${resolvedLocalApiBase}/api/tts`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text, ...params })
@@ -2074,7 +2087,7 @@
 
       async function fetchEdgeTtsBatch(texts, profile) {
         const params = getEdgeParamsForProfile(profile);
-        const res = await fetch('/api/tts-batch', {
+        const res = await fetch(`${resolvedLocalApiBase}/api/tts-batch`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ texts, ...params })
@@ -2084,12 +2097,21 @@
           throw new Error(errJson.error || `HTTP ${res.status}`);
         }
         const data = await res.json();
-        const binStr = atob(data.audio_base64);
-        const bytes = new Uint8Array(binStr.length);
-        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        if (Array.isArray(data.segments_base64)) {
+          const segmentBuffers = [];
+          let firstBlob = null;
+          for (let i = 0; i < data.segments_base64.length; i++) {
+            const bytes = base64ToUint8Array(data.segments_base64[i]);
+            if (i === 0) firstBlob = new Blob([bytes.buffer], { type: 'audio/mpeg' });
+            const decoded = await AudioEngine.decodeFileOrBlob(bytes.buffer.slice(0));
+            segmentBuffers.push(decoded);
+          }
+          return { engine: data.engine || 'gtts', segmentBuffers, rawBlob: firstBlob };
+        }
+        const bytes = base64ToUint8Array(data.audio_base64);
         const rawBlob = new Blob([bytes.buffer], { type: 'audio/mpeg' });
         const fullBuffer = await AudioEngine.decodeFileOrBlob(bytes.buffer.slice(0));
-        return { fullBuffer, rawBlob, boundaries: data.boundaries || [] };
+        return { engine: data.engine || 'edge', fullBuffer, rawBlob, boundaries: data.boundaries || [] };
       }
 
       function renderTab3() {
@@ -2188,50 +2210,65 @@
         const v = VOICES.find(x => x.id === state.selectedVoiceId) || VOICES[0];
 
         try {
-          btn.textContent = `⏳ Menggenerate ${state.scenes.length} adegan sekaligus (1 koneksi)...`;
+          btn.textContent = `⏳ Menggenerate ${state.scenes.length} adegan sekaligus...`;
           const texts = state.scenes.map(s => s.text);
-          const { fullBuffer, rawBlob, boundaries } = await fetchEdgeTtsBatch(texts, v);
-          const totalDur = fullBuffer.duration;
+          const result = await fetchEdgeTtsBatch(texts, v);
           const n = state.scenes.length;
 
-          if (boundaries.length === n) {
+          if (result.segmentBuffers) {
             for (let i = 0; i < n; i++) {
-              const startS = Math.max(0, boundaries[i].start - 0.04);
-              const endS = i < n - 1
-                ? Math.min(totalDur, Math.max(boundaries[i].end + 0.06, boundaries[i + 1].start - 0.02))
-                : totalDur;
-              const sliceBuf = sliceAudioBuffer(fullBuffer, startS, endS);
-              const sc = state.scenes[i];
-              sc.ttsBuffer = sliceBuf;
-              sc.duration = Number(Math.max(2.2, sliceBuf.duration + 0.25).toFixed(2));
-              sc.wordTimings = buildWordTimings(sc.text, sc.duration);
+              const segBuf = result.segmentBuffers[i];
+              if (segBuf) {
+                const sc = state.scenes[i];
+                sc.ttsBuffer = segBuf;
+                sc.duration = Number(Math.max(2.2, segBuf.duration + 0.25).toFixed(2));
+                sc.wordTimings = buildWordTimings(sc.text, sc.duration);
+              }
             }
           } else {
-            // Fallback proportional slicing by character weights if boundary count differs
-            const charWeights = texts.map(t => Math.max(10, t.length));
-            const sumW = charWeights.reduce((a, b) => a + b, 0);
-            let cursor = 0;
-            for (let i = 0; i < n; i++) {
-              const segDur = (charWeights[i] / sumW) * totalDur;
-              const endS = i === n - 1 ? totalDur : Math.min(totalDur, cursor + segDur);
-              const sliceBuf = sliceAudioBuffer(fullBuffer, cursor, endS);
-              cursor = endS;
-              const sc = state.scenes[i];
-              sc.ttsBuffer = sliceBuf;
-              sc.duration = Number(Math.max(2.2, sliceBuf.duration + 0.25).toFixed(2));
-              sc.wordTimings = buildWordTimings(sc.text, sc.duration);
+            const { fullBuffer, boundaries } = result;
+            const totalDur = fullBuffer.duration;
+            if (boundaries.length === n) {
+              for (let i = 0; i < n; i++) {
+                const startS = Math.max(0, boundaries[i].start - 0.04);
+                const endS = i < n - 1
+                  ? Math.min(totalDur, Math.max(boundaries[i].end + 0.06, boundaries[i + 1].start - 0.02))
+                  : totalDur;
+                const sliceBuf = sliceAudioBuffer(fullBuffer, startS, endS);
+                const sc = state.scenes[i];
+                sc.ttsBuffer = sliceBuf;
+                sc.duration = Number(Math.max(2.2, sliceBuf.duration + 0.25).toFixed(2));
+                sc.wordTimings = buildWordTimings(sc.text, sc.duration);
+              }
+            } else {
+              const charWeights = texts.map(t => Math.max(10, t.length));
+              const sumW = charWeights.reduce((a, b) => a + b, 0);
+              let cursor = 0;
+              for (let i = 0; i < n; i++) {
+                const segDur = (charWeights[i] / sumW) * totalDur;
+                const endS = i === n - 1 ? totalDur : Math.min(totalDur, cursor + segDur);
+                const sliceBuf = sliceAudioBuffer(fullBuffer, cursor, endS);
+                cursor = endS;
+                const sc = state.scenes[i];
+                sc.ttsBuffer = sliceBuf;
+                sc.duration = Number(Math.max(2.2, sliceBuf.duration + 0.25).toFixed(2));
+                sc.wordTimings = buildWordTimings(sc.text, sc.duration);
+              }
             }
           }
 
           state.hasEdgeTts = true;
           state.hasGeminiTts = false;
-          const previewUrl = URL.createObjectURL(rawBlob);
-          const player = document.getElementById('audio-preview-player');
-          player.src = previewUrl;
-          document.getElementById('custom-audio-name').textContent = `✓ Edge TTS (${getEdgeParamsForProfile(v).voice} • ${n} Adegan Utuh)`;
+          if (result.rawBlob) {
+            const previewUrl = URL.createObjectURL(result.rawBlob);
+            const player = document.getElementById('audio-preview-player');
+            player.src = previewUrl;
+          }
+          const engLabel = result.engine === 'gtts' ? 'gTTS Indonesia' : getEdgeParamsForProfile(v).voice;
+          document.getElementById('custom-audio-name').textContent = `✓ Audio Lokal (${engLabel} • ${n} Adegan)`;
           updateTelemetry();
           renderTab3();
-          showToast(`Berhasil! ${n} adegan suara Edge Neural TTS siap & masuk ke .webm!`, 'success');
+          showToast(`Berhasil! ${n} adegan suara (${engLabel}) siap & masuk ke .webm!`, 'success');
         } catch (err) {
           showToast(`Gagal generate Edge TTS: ${err.message}`, 'error');
         } finally {
